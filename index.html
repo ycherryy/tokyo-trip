@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="東京旅程">
+<meta name="theme-color" content="#F6F4EF">
+<title>東京 6天5夜・旅程小手帖</title>
+<style>
+/* ===== Design tokens (Japanese minimalist / 和) ===== */
+:root{
+  --bg:#F4F1EA;            /* washi 和紙 */
+  --surface:#FFFFFF;
+  --surface-2:#FBFAF6;
+  --ink:#2A2724;          /* sumi 墨 */
+  --ink-2:#6F665C;
+  --ink-3:#9A9085;
+  --line:#E8E2D6;
+  --line-2:#F0EBE0;
+  --accent:#B5503C;       /* 朱 vermilion */
+  --accent-soft:#F6E9E4;
+  --radius:16px;
+  --radius-lg:22px;
+  --shadow:0 1px 2px rgba(40,34,28,.05), 0 10px 26px rgba(40,34,28,.05);
+  --shadow-sm:0 1px 2px rgba(40,34,28,.06);
+  --maxw:520px;
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --safe-t:env(safe-area-inset-top,0px);
+  /* category colors */
+  --c-move:#5E7C8A; --c-see:#6E8B5B; --c-eat:#C0573F; --c-shop:#C07E9A;
+  --c-oshi:#8678AE; --c-exp:#C29A45; --c-stay:#9A8F82;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{
+  background:#E6E1D6;
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  font-size:15px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  letter-spacing:.01em;
+}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit;}
+button{cursor:pointer;border:none;background:none;}
+a{color:inherit;text-decoration:none;}
+img{display:block;max-width:100%;}
+::-webkit-scrollbar{display:none;}
+.hscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+
+/* ===== App frame (phone column on desktop) ===== */
+.app{
+  max-width:var(--maxw); margin:0 auto; min-height:100vh; min-height:100dvh;
+  background:var(--bg); position:relative;
+  box-shadow:0 0 50px rgba(0,0,0,.10);
+}
+
+/* ===== Header ===== */
+.topbar{
+  position:sticky; top:0; z-index:40;
+  background:rgba(244,241,234,.86); backdrop-filter:saturate(180%) blur(14px);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line);
+  padding:calc(var(--safe-t) + 12px) 18px 11px;
+}
+.topbar .row{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.brand{display:flex;flex-direction:column;line-height:1.25;min-width:0;}
+.brand .jp{font-size:11px;color:var(--accent);letter-spacing:.32em;font-weight:600;}
+.brand h1{font-size:17.5px;font-weight:700;margin:1px 0 0;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.brand .sub{font-size:11.5px;color:var(--ink-3);margin-top:1px;}
+.iconbtn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);flex:none;color:var(--ink-2);transition:transform .12s;}
+.iconbtn:active{transform:scale(.92);}
+
+/* ===== View / tabs content ===== */
+.view{padding:14px 14px calc(96px + var(--safe-b));}
+.view[hidden]{display:none;}
+
+/* ===== Day selector ===== */
+.daybar{display:flex;gap:8px;padding:2px 2px 12px;margin:0 -2px;}
+.daychip{
+  flex:none;min-width:60px;padding:8px 12px;border-radius:14px;text-align:center;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  transition:transform .12s, background .15s;
+}
+.daychip:active{transform:scale(.95);}
+.daychip .n{font-size:10.5px;color:var(--ink-3);letter-spacing:.16em;font-weight:600;}
+.daychip .d{font-size:15px;font-weight:700;margin-top:1px;}
+.daychip .w{font-size:10.5px;color:var(--ink-3);margin-top:1px;}
+.daychip.on{background:var(--ink);border-color:var(--ink);}
+.daychip.on .n,.daychip.on .w{color:rgba(255,255,255,.6);}
+.daychip.on .d{color:#fff;}
+
+/* ===== Segmented (person) ===== */
+.seg{display:flex;background:var(--line-2);border:1px solid var(--line);border-radius:13px;padding:3px;gap:2px;margin-bottom:10px;}
+.seg button{flex:1;padding:7px 4px;border-radius:10px;font-size:13px;font-weight:600;color:var(--ink-2);transition:.15s;}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm);}
+.seg button .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px;}
+
+/* ===== Category chips ===== */
+.chips{display:flex;gap:7px;padding:1px 2px 14px;margin:0 -2px;}
+.chip{flex:none;padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--surface);border:1px solid var(--line);color:var(--ink-2);box-shadow:var(--shadow-sm);transition:.14s;}
+.chip:active{transform:scale(.95);}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink);}
+.chip .ic{margin-right:3px;}
+
+/* ===== Weather card ===== */
+.wx{
+  background:linear-gradient(160deg,#FBFAF6, #F1ECE0);
+  border:1px solid var(--line); border-radius:var(--radius-lg);
+  box-shadow:var(--shadow); padding:14px 16px; margin-bottom:16px;
+  display:flex;align-items:center;gap:14px;position:relative;overflow:hidden;
+}
+.wx .ico{font-size:38px;line-height:1;flex:none;}
+.wx .mid{flex:1;min-width:0;}
+.wx .place{font-size:12px;color:var(--ink-2);font-weight:600;letter-spacing:.04em;display:flex;align-items:center;gap:6px;}
+.wx .temp{font-size:25px;font-weight:700;letter-spacing:.01em;margin-top:1px;}
+.wx .temp small{font-size:13px;font-weight:600;color:var(--ink-3);}
+.wx .desc{font-size:12px;color:var(--ink-2);margin-top:1px;}
+.wx .meta{display:flex;gap:12px;margin-top:5px;font-size:11px;color:var(--ink-3);flex-wrap:wrap;}
+.wx .src{position:absolute;top:10px;right:12px;font-size:9.5px;letter-spacing:.06em;color:var(--ink-3);background:rgba(255,255,255,.6);border:1px solid var(--line);padding:2px 7px;border-radius:999px;}
+.wx .src.live{color:#2E7D77;border-color:#bfe0db;background:#e7f3f1;}
+.wx.skeleton .ico,.wx.skeleton .temp{color:var(--line);}
+
+/* ===== Timeline / cards ===== */
+.daytitle{display:flex;align-items:baseline;gap:8px;margin:2px 2px 12px;}
+.daytitle h2{font-size:16px;font-weight:700;margin:0;letter-spacing:.02em;}
+.daytitle .tag3{font-size:11px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:2px 9px;border-radius:999px;}
+
+.tl{position:relative;padding-left:6px;}
+.item{position:relative;display:flex;gap:11px;margin-bottom:11px;}
+.item .time{flex:none;width:42px;text-align:right;padding-top:13px;}
+.item .time b{font-size:12.5px;font-weight:700;color:var(--ink);display:block;}
+.card{
+  flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow-sm);
+  padding:12px 13px;border-left:4px solid var(--cc,var(--line));
+  transition:transform .12s;
+}
+.card:active{transform:scale(.992);}
+.card-head{display:flex;align-items:center;gap:8px;}
+.cat-ico{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:var(--ccs,var(--line-2));flex:none;}
+.card-title{font-weight:700;font-size:14.5px;flex:1;min-width:0;letter-spacing:.01em;}
+.who{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;flex:none;letter-spacing:.02em;border:1px solid transparent;}
+.who-all{background:#F0EBE0;color:#8A7E6E;}
+.who-me{background:#F6E6E2;color:#B5503C;}
+.who-mom{background:#E8EEE1;color:#5E7E4C;}
+.who-sis{background:#F6E7EF;color:#B26593;}
+.who-mix{background:#EEEAF3;color:#7A6CA8;}
+.more{width:24px;height:24px;border-radius:7px;color:var(--ink-3);font-size:17px;line-height:1;flex:none;margin:-2px -4px -2px 0;}
+.more:active{background:var(--line-2);}
+.card-detail{font-size:13px;color:var(--ink-2);margin-top:6px;white-space:pre-wrap;}
+.card-cost{font-size:11.5px;color:var(--ink-3);margin-top:5px;font-weight:600;}
+
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;}
+.tg{font-size:11px;font-weight:700;padding:3px 9px;border-radius:8px;letter-spacing:.02em;display:inline-flex;align-items:center;gap:4px;line-height:1.4;}
+.tg b{font-weight:800;}
+
+.card-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+.navbtn{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--c-move);background:#EAF0F2;border:1px solid #D6E2E6;padding:6px 12px;border-radius:10px;transition:transform .12s;}
+.navbtn:active{transform:scale(.94);}
+
+.guide{margin-top:10px;border-top:1px dashed var(--line);padding-top:9px;}
+.guide>summary{font-size:12.5px;font-weight:700;color:var(--accent);list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;}
+.guide>summary::-webkit-details-marker{display:none;}
+.guide>summary::after{content:"＋";margin-left:auto;color:var(--ink-3);font-weight:700;}
+.guide[open]>summary::after{content:"－";}
+.guide p{font-size:12.5px;color:var(--ink-2);margin:8px 0 2px;line-height:1.7;}
+
+.book{margin-top:10px;background:#EEF2F8;border:1px solid #D9E2F0;border-radius:11px;padding:9px 11px;}
+.book .lab{font-size:11px;font-weight:800;color:#3F6296;letter-spacing:.04em;display:flex;align-items:center;gap:5px;}
+.book input{width:100%;margin-top:6px;padding:7px 10px;border-radius:8px;border:1px solid #cdd8ea;background:#fff;font-size:13px;font-weight:600;letter-spacing:.04em;}
+.book input::placeholder{font-weight:500;color:#9fb0cc;letter-spacing:0;}
+
+.daynote{background:var(--surface-2);border:1px dashed var(--line);border-radius:14px;padding:11px 14px;font-size:12px;color:var(--ink-2);margin-top:4px;line-height:1.7;}
+.daynote b{color:var(--ink);}
+
+.addbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:12px;padding:12px;border-radius:14px;border:1.5px dashed var(--line);color:var(--ink-2);font-weight:700;font-size:13.5px;background:var(--surface-2);transition:.14s;}
+.addbtn:active{background:var(--line-2);transform:scale(.99);}
+
+/* ===== Generic section / lists (tools, shopping, budget) ===== */
+.sec-h{display:flex;align-items:center;gap:8px;margin:18px 2px 11px;}
+.sec-h:first-child{margin-top:2px;}
+.sec-h .em{font-size:18px;}
+.sec-h h2{font-size:15.5px;font-weight:700;margin:0;letter-spacing:.02em;flex:1;}
+.sec-h .act{font-size:12.5px;font-weight:700;color:var(--accent);}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line-2);font-size:13.5px;}
+.kv:last-child{border-bottom:none;}
+.kv .k{color:var(--ink-3);font-weight:600;flex:none;}
+.kv .v{text-align:right;font-weight:600;}
+.kv .v a{color:var(--c-move);font-weight:700;}
+
+.info-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:13px 15px;margin-bottom:11px;position:relative;}
+.info-card .ttl{font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:7px;}
+.info-card .ttl .badge{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);}
+.info-card .edit{position:absolute;top:11px;right:12px;font-size:12px;font-weight:700;color:var(--ink-3);}
+.info-card .line{display:flex;gap:9px;font-size:13px;margin-top:7px;color:var(--ink-2);}
+.info-card .line .lk{flex:none;width:62px;color:var(--ink-3);font-weight:600;}
+.info-card .line .lv{flex:1;font-weight:600;color:var(--ink);}
+.info-card .line .lv a{color:var(--c-move);font-weight:700;}
+
+/* phone link */
+.tel{color:var(--accent);font-weight:700;}
+
+/* ===== Shopping ===== */
+.shop-stat{display:flex;gap:9px;margin-bottom:12px;}
+.stat{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);padding:10px 12px;text-align:center;}
+.stat .num{font-size:18px;font-weight:800;}
+.stat .lab{font-size:10.5px;color:var(--ink-3);margin-top:1px;font-weight:600;letter-spacing:.04em;}
+
+.sitem{display:flex;gap:11px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);padding:10px;margin-bottom:9px;align-items:center;}
+.sitem.bought{opacity:.62;}
+.sitem .ph{width:54px;height:54px;border-radius:11px;flex:none;background:var(--line-2);display:grid;place-items:center;font-size:20px;color:var(--ink-3);overflow:hidden;border:1px solid var(--line);}
+.sitem .ph img{width:100%;height:100%;object-fit:cover;}
+.sitem .body{flex:1;min-width:0;}
+.sitem .nm{font-weight:700;font-size:14px;letter-spacing:.01em;}
+.sitem.bought .nm{text-decoration:line-through;}
+.sitem .mt{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:3px;}
+.scat{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:7px;background:var(--accent-soft);color:var(--accent);}
+.sprice{font-size:12.5px;font-weight:700;color:var(--ink);}
+.splace{font-size:11.5px;color:var(--ink-3);}
+.check{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:15px;color:transparent;transition:.15s;}
+.sitem.bought .check{background:var(--c-see);border-color:var(--c-see);color:#fff;}
+
+/* ===== Budget ===== */
+.bud-top{background:linear-gradient(160deg,#2A2724,#403a33);color:#fff;border-radius:var(--radius-lg);padding:16px 18px;box-shadow:var(--shadow);margin-bottom:14px;}
+.bud-top .lab{font-size:11px;color:rgba(255,255,255,.6);letter-spacing:.1em;font-weight:600;}
+.bud-top .big{font-size:30px;font-weight:800;margin-top:2px;letter-spacing:.01em;}
+.bud-top .twd{font-size:12.5px;color:rgba(255,255,255,.65);margin-top:2px;}
+.bud-top .bars{margin-top:13px;display:flex;flex-direction:column;gap:9px;}
+.bud-top .pr{font-size:11.5px;}
+.bud-top .pr .t{display:flex;justify-content:space-between;color:rgba(255,255,255,.85);margin-bottom:4px;font-weight:600;}
+.bud-top .track{height:6px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden;}
+.bud-top .fill{height:100%;border-radius:999px;}
+
+.eitem{display:flex;gap:11px;background:var(--surface);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow-sm);padding:10px 12px;margin-bottom:8px;align-items:center;}
+.eitem .ed{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:15px;background:var(--line-2);}
+.eitem .eb{flex:1;min-width:0;}
+.eitem .en{font-weight:700;font-size:13.5px;}
+.eitem .em2{font-size:11px;color:var(--ink-3);margin-top:1px;}
+.eitem .ea{font-weight:800;font-size:14px;flex:none;}
+.empty{text-align:center;color:var(--ink-3);font-size:12.5px;padding:22px 10px;}
+
+/* ===== Bottom tab bar ===== */
+.tabbar{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:var(--maxw);z-index:50;
+  background:rgba(248,246,240,.9);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);
+  border-top:1px solid var(--line);display:flex;padding:7px 8px calc(7px + var(--safe-b));
+}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;color:var(--ink-3);transition:color .15s;}
+.tab .ti{font-size:21px;line-height:1;transition:transform .15s;}
+.tab .tl{font-size:10.5px;font-weight:700;letter-spacing:.06em;}
+.tab.on{color:var(--accent);}
+.tab.on .ti{transform:translateY(-1px) scale(1.06);}
+
+/* ===== Sheet / modal ===== */
+.backdrop{position:fixed;inset:0;background:rgba(30,26,22,.42);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s;backdrop-filter:blur(2px);}
+.backdrop.on{opacity:1;pointer-events:auto;}
+.sheet{
+  position:fixed;left:50%;transform:translateX(-50%) translateY(100%);bottom:0;width:100%;max-width:var(--maxw);z-index:61;
+  background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -8px 40px rgba(0,0,0,.2);
+  transition:transform .3s cubic-bezier(.22,1,.36,1);max-height:92vh;display:flex;flex-direction:column;
+  padding-bottom:var(--safe-b);
+}
+.sheet.on{transform:translateX(-50%) translateY(0);}
+.sheet .grip{width:38px;height:4px;border-radius:999px;background:var(--line);margin:9px auto 2px;flex:none;}
+.sheet .sh-head{display:flex;align-items:center;justify-content:space-between;padding:6px 18px 10px;border-bottom:1px solid var(--line);flex:none;}
+.sheet .sh-head h3{margin:0;font-size:16px;font-weight:700;}
+.sheet .sh-head .x{font-size:15px;font-weight:700;color:var(--accent);}
+.sheet .sh-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 18px 20px;}
+
+/* action sheet rows */
+.asheet{padding:8px 12px 12px;}
+.arow{display:flex;align-items:center;gap:11px;width:100%;padding:14px 14px;border-radius:13px;font-size:15px;font-weight:600;text-align:left;background:var(--surface);border:1px solid var(--line);margin-top:8px;box-shadow:var(--shadow-sm);}
+.arow:active{background:var(--line-2);}
+.arow.danger{color:var(--accent);}
+.arow .ai{font-size:18px;width:22px;text-align:center;}
+
+/* ===== Forms ===== */
+.field{margin-bottom:14px;}
+.field>label{display:block;font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:6px;letter-spacing:.03em;}
+.field input,.field select,.field textarea{
+  width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--surface);
+  font-size:15px;font-weight:500;transition:border .15s;
+}
+.field input:focus,.field select,.field textarea:focus{outline:none;border-color:var(--accent);}
+.field textarea{min-height:84px;resize:vertical;line-height:1.6;}
+.field .hint{font-size:11px;color:var(--ink-3);margin-top:5px;}
+.frow{display:flex;gap:10px;}
+.frow>.field{flex:1;}
+.seg-pick{display:flex;flex-wrap:wrap;gap:7px;}
+.seg-pick button{padding:8px 13px;border-radius:11px;border:1px solid var(--line);background:var(--surface);font-size:13px;font-weight:600;color:var(--ink-2);}
+.seg-pick button.on{background:var(--ink);color:#fff;border-color:var(--ink);}
+.photo-pick{display:flex;align-items:center;gap:12px;}
+.photo-pick .pv{width:72px;height:72px;border-radius:13px;border:1px solid var(--line);background:var(--line-2);display:grid;place-items:center;font-size:24px;color:var(--ink-3);overflow:hidden;flex:none;}
+.photo-pick .pv img{width:100%;height:100%;object-fit:cover;}
+.btn{display:block;width:100%;padding:14px;border-radius:14px;font-size:15.5px;font-weight:700;text-align:center;transition:transform .12s;}
+.btn:active{transform:scale(.98);}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 4px 14px rgba(181,80,60,.28);}
+.btn-ghost{background:var(--surface);border:1px solid var(--line);color:var(--ink-2);margin-top:9px;}
+.btn-danger{background:#fff;border:1px solid #e6c9c2;color:var(--accent);margin-top:9px;}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(86px + var(--safe-b));transform:translateX(-50%) translateY(20px);z-index:80;background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:10px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+
+.muted{color:var(--ink-3);}
+.center{text-align:center;}
+.note-block{font-size:12px;color:var(--ink-3);line-height:1.7;background:var(--surface-2);border:1px dashed var(--line);border-radius:13px;padding:12px 14px;margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="row">
+      <div class="brand">
+        <span class="jp">TOKYO</span>
+        <h1>東京 6天5夜</h1>
+        <span class="sub" id="brandSub">媽媽 + 妹妹 + 我 ・ 2026/8/7–8/13</span>
+      </div>
+      <button class="iconbtn" data-act="settings" aria-label="設定">⚙︎</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="view" id="view-plan"></section>
+    <section class="view" id="view-shop" hidden></section>
+    <section class="view" id="view-budget" hidden></section>
+    <section class="view" id="view-tools" hidden></section>
+  </main>
+
+  <nav class="tabbar">
+    <button class="tab on" data-tab="plan"><span class="ti">🗓️</span><span class="tl">行程</span></button>
+    <button class="tab" data-tab="shop"><span class="ti">🛍️</span><span class="tl">購物</span></button>
+    <button class="tab" data-tab="budget"><span class="ti">💴</span><span class="tl">帳本</span></button>
+    <button class="tab" data-tab="tools"><span class="ti">🧰</span><span class="tl">工具</span></button>
+  </nav>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="sheet" id="sheet">
+  <div class="grip"></div>
+  <div class="sh-head"><h3 id="sheetTitle">　</h3><button class="x" data-act="close-sheet">完成</button></div>
+  <div class="sh-body" id="sheetBody"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   東京旅程小手帖  —  資料 + 邏輯 (single file, localStorage)
+   ========================================================= */
+"use strict";
+
+/* ---------- 靜態設定 ---------- */
+var CATS = {
+  move:{name:"交通", ic:"🚃", c:"var(--c-move)", cs:"#EAF0F2"},
+  see :{name:"景點", ic:"⛩️", c:"var(--c-see)",  cs:"#E9EFE2"},
+  eat :{name:"餐廳", ic:"🍜", c:"var(--c-eat)",  cs:"#F7E9E4"},
+  shop:{name:"購物", ic:"🛍️", c:"var(--c-shop)", cs:"#F7E8F0"},
+  oshi:{name:"推し活", ic:"🎤", c:"var(--c-oshi)", cs:"#EEEAF6"},
+  exp :{name:"體驗", ic:"✨", c:"var(--c-exp)",  cs:"#F6EFD9"},
+  stay:{name:"住宿", ic:"🛏️", c:"var(--c-stay)", cs:"#F0ECE5"}
+};
+var CAT_ORDER = ["move","see","eat","shop","oshi","exp","stay"];
+
+var TAGS = {
+  eat :{name:"必吃", color:"#C0573F", bg:"#F7E9E4"},
+  menu:{name:"必點", color:"#A8701B", bg:"#F6EDD7"},
+  buy :{name:"必買", color:"#5E7E4C", bg:"#E9EFE2"},
+  book:{name:"預約", color:"#3F6296", bg:"#E6ECF5"},
+  cash:{name:"現金", color:"#8A6A3A", bg:"#F0E9DD"},
+  tax :{name:"退稅", color:"#2E7D77", bg:"#DEEEEC"},
+  see :{name:"亮點", color:"#6E8B5B", bg:"#E9EFE2"},
+  tip :{name:"提醒", color:"#7A726A", bg:"#EEEAE2"}
+};
+
+var PEOPLE = {
+  me :{name:"我",  short:"我",   color:"#B5503C"},
+  mom:{name:"媽媽", short:"媽",   color:"#5E7E4C"},
+  sis:{name:"妹妹", short:"妹",   color:"#B26593"}
+};
+var WHO = {
+  all   :{label:"三人",  cls:"who-all", members:["me","mom","sis"]},
+  me    :{label:"我",   cls:"who-me",  members:["me"]},
+  mom   :{label:"媽",   cls:"who-mom", members:["mom"]},
+  sis   :{label:"妹",   cls:"who-sis", members:["sis"]},
+  mom_sis:{label:"媽+妹", cls:"who-sis", members:["mom","sis"]},
+  me_sis :{label:"我+妹", cls:"who-mix", members:["me","sis"]},
+  me_mom :{label:"我+媽", cls:"who-mix", members:["me","mom"]}
+};
+
+/* ---------- 預設行程資料 ---------- */
+function defaultData(){ return {
+ _v:1,
+ ui:{tab:"plan", day:"d1", person:"all", cat:"all"},
+ trip:{ title:"東京 6天5夜", sub:"媽媽 + 妹妹 + 我 ・ 2026/8/7–8/13" },
+ days:[
+  /* ===== DAY 1 ===== */
+  {id:"d1", date:"2026-08-07", md:"8/7", wd:"五",
+   title:"抵達・原宿購物・Dior・Peach John",
+   wx:{area:"東京・原宿", lat:35.6702, lon:139.7027, hi:33, lo:26},
+   note:"<b>Day 1 預估</b>：交通 ¥3,070 + 餐飲 ¥2,000 ≈ <b>¥5,000～6,000/人</b>（未含購物）",
+   items:[
+    {id:"d1a", t:"12:55", c:"move", w:"all", title:"抵達成田機場", place:"成田國際機場 第1航廈", d:"入境、領行李，準備前往市區。"},
+    {id:"d1b", t:"14:00", c:"move", w:"all", title:"機場 → 六本木", place:"六本木站", cost:2730,
+      d:"成田 Skyliner→上野（¥2,520・41分）→ 日比谷線→六本木（¥210・20分）。",
+      tags:[{k:"tip",t:"手機 Suica 直接刷"}]},
+    {id:"d1c", t:"15:30", c:"stay", w:"all", title:"六本木飯店 Check-in、放行李", place:"Comfort Inn Tokyo Roppongi", d:"放好行李後輕裝出發。"},
+    {id:"d1d", t:"16:15", c:"move", w:"all", title:"前往原宿", place:"明治神宮前站", cost:170, d:"日比谷線 六本木→明治神宮前（1站・¥170）。"},
+    {id:"d1e", t:"16:30", c:"shop", w:"all", title:"WEGO 1.3.5… 原宿店", place:"WEGO 原宿店", d:"個性可愛風平價服飾，原宿必逛。"},
+    {id:"d1f", t:"17:00", c:"shop", w:"all", title:"ラフォーレ原宿 LaForet", place:"ラフォーレ原宿", d:"營業到 21:00。B1F QOOZA 哥德系、2F kutir 日系甜美女裝、4F merry jenny 甜美少女風；館內有扭蛋機。",
+      tags:[{k:"buy",t:"扭蛋 ガチャ"}],
+      guide:"原宿地標時尚大樓，1978 年開幕，集結眾多日本原創設計品牌與次文化潮牌，是觀察東京少女流行的最佳櫥窗。"},
+    {id:"d1g", t:"18:00", c:"shop", w:"all", title:"Dior 表參道店", place:"Dior 表参道", d:"LaForet 走路 5 分。旗艦店，彩妝／包款／服飾齊全；神宮前交差口「ハラカド」也有 Dior 分店。"},
+    {id:"d1h", t:"18:30", c:"shop", w:"all", title:"Peach John 表參道店", place:"PEACH JOHN 表参道店", d:"日本甜美內衣品牌，三人一起挑。表參道店是 PJ 在東京的主力店，貨色最齊。"},
+    {id:"d1i", t:"19:00", c:"move", w:"all", title:"回六本木", place:"六本木站", cost:170, d:"明治神宮前→六本木（1站・¥170）。"},
+    {id:"d1j", t:"20:00", c:"eat", w:"all", title:"晚餐：麻布十番商店街居酒屋", place:"麻布十番商店街", cost:1500, d:"約 ¥1,500/人，商店街居酒屋；飯後散步逛街。",
+      tags:[{k:"eat",t:"浪花家總本店 鯛魚燒 ¥200"},{k:"cash",t:"老店多收現金"}],
+      guide:"「浪花家總本店」創業於 1909 年，是東京鯛魚燒的元祖名店之一，也是童謠『およげ！たいやきくん』的原型。外皮薄脆、紅豆飽滿，現烤現吃最香。"},
+    {id:"d1k", t:"21:30", c:"stay", w:"all", title:"回飯店休息", place:"Comfort Inn Tokyo Roppongi"}
+   ]},
+  /* ===== DAY 2 ===== */
+  {id:"d2", date:"2026-08-08", md:"8/8", wd:"六",
+   title:"分頭行動：我自由日／媽媽+妹妹 上野一日遊",
+   wx:{area:"東京・上野", lat:35.7138, lon:139.7770, hi:33, lo:26},
+   note:"<b>媽+妹 Day 2</b>：交通 ¥420 + 動物園 ¥600 + 餐飲 ¥3,500 ≈ <b>¥4,500～5,500/人</b>（依博物館選擇）<br><b>我 Day 2</b>：自由行動，費用另計。",
+   items:[
+    {id:"d2x", t:"整天", c:"exp", w:"me", title:"自由行動（朋友彈性日）", d:"保留彈性，依與朋友約會狀況而定；晚上回六本木飯店即可。",
+      tags:[{k:"tip",t:"彈性安排"}]},
+    {id:"d2a", t:"9:00", c:"move", w:"mom_sis", title:"出發前往上野", place:"上野站", cost:210, d:"日比谷線 六本木→上野（20分・¥210）。"},
+    {id:"d2b", t:"9:30", c:"see", w:"mom_sis", title:"上野動物園", place:"上野動物園", cost:600, d:"¥600/人。熊貓、大象、北極熊，慢慢逛不趕。",
+      tags:[{k:"see",t:"大熊貓"}],
+      guide:"日本最古老的動物園（1882 年開園），最大看點是大熊貓。佔地廣、有東園西園，夏天建議早入園避開人潮與暑氣。"},
+    {id:"d2c", t:"12:00", c:"eat", w:"mom_sis", title:"午餐：阿美橫町海鮮丼／上野老店", place:"阿美橫丁", cost:1500},
+    {id:"d2d", t:"13:30", c:"see", w:"mom_sis", title:"上野公園散步", place:"上野恩賜公園", d:"不忍池蓮花、辯天堂；可選進東京國立博物館、國立西洋美術館或上野東照宮。",
+      tags:[{k:"tip",t:"國立博物館 ¥1,000 可選"}],
+      guide:"上野恩賜公園是東京的文化心臟，集結多座國立美術館與博物館。8 月不忍池蓮花盛開，清晨最美。"},
+    {id:"d2e", t:"15:30", c:"eat", w:"mom_sis", title:"咖啡廳休息", place:"PARK SIDE CAFE 上野恩賜公園", d:"公園周邊 Starbucks 公園店 或 PARK SIDE CAFE 歇腳。"},
+    {id:"d2f", t:"16:30", c:"shop", w:"mom_sis", title:"阿美橫町逛街", place:"阿美橫丁", d:"藥妝、零食、雜貨一條街。",
+      tags:[{k:"buy",t:"二木の菓子 零食批發價"}],
+      guide:"アメ横（阿美橫町）由戰後黑市發展而來，從 JR 上野到御徒町高架橋下，叫賣聲熱鬧。「二木の菓子」零食以批發價聞名，是補貨伴手禮的好地方。"},
+    {id:"d2g", t:"18:00", c:"eat", w:"mom_sis", title:"晚餐：みなとや／肉之大山", place:"肉の大山 上野", cost:2000, d:"阿美橫町「みなとや」海鮮 或「肉之大山」炸物。"},
+    {id:"d2h", t:"19:30", c:"move", w:"mom_sis", title:"回六本木飯店", place:"六本木站", cost:210, d:"日比谷線 上野→六本木（20分・¥210）。"}
+   ]},
+  /* ===== DAY 3 ===== */
+  {id:"d3", date:"2026-08-09", md:"8/9", wd:"日",
+   title:"勝本拉麵・姊妹和服・拍拍貼・藏前散步",
+   wx:{area:"東京・淺草", lat:35.7148, lon:139.7967, hi:33, lo:26},
+   note:"<b>Day 3（我+妹）</b>：交通 ¥860 + 勝本 ¥1,200 + 和服 ¥4,000～6,000 + 拍貼 ¥500 + 寫真另計 + 餐飲 ¥2,700 ≈ <b>¥9,000～11,500/人</b><br><b>Day 3（媽媽）</b>：交通 ¥860 + 勝本 ¥1,200 + 餐飲 ¥2,700 ≈ <b>¥4,800</b>",
+   items:[
+    {id:"d3a", t:"10:30", c:"move", w:"all", title:"出發前往水道橋", place:"水道橋站", cost:390, d:"大江戶線 六本木→新宿 → JR中央・總武線→水道橋（20分・¥390）。"},
+    {id:"d3b", t:"11:00", c:"eat", w:"all", title:"中華そば 勝本 水道橋本店", place:"中華そば 勝本 水道橋", cost:1100,
+      d:"JR 水道橋站西口徒步 1 分。週日 11:00～18:00，建議開店前到排隊。¥930～1,200。",
+      tags:[{k:"eat",t:"米其林必比登"},{k:"menu",t:"煮干醬油拉麵"},{k:"cash",t:"券賣機現金"}],
+      guide:"米其林必比登推薦的煮干（小魚乾）醬油拉麵名店，湯頭以小魚乾熬出深邃鮮味、不死鹹，配低溫叉燒。人氣極高，現金券賣機點餐。"},
+    {id:"d3c", t:"12:00", c:"move", w:"all", title:"前往淺草", place:"淺草寺", cost:220, d:"JR 水道橋→秋葉原 → 總武線轉淺草橋 → 徒步到淺草（20分・¥220）。"},
+    {id:"d3d", t:"12:30", c:"exp", w:"me_sis", title:"淺草和服換裝", place:"淺草 和服レンタル", cost:5000,
+      d:"我 + 妹妹換和服，媽媽等候／拍照。約 ¥4,000～6,000/人（含髮型、配件）。",
+      tags:[{k:"book",t:"建議提前網路預約 ×2 人份"}], book:{need:true, code:""},
+      guide:"淺草是東京和服體驗的一級戰區，店家多、款式新。建議線上預約並選含髮型的方案；夏天可挑透氣浴衣式和服較涼爽。"},
+    {id:"d3e", t:"13:15", c:"see", w:"me_sis", title:"淺草周邊拍寫真", place:"淺草寺 仲見世通", d:"仲見世通、隅田川河畔、周邊巷弄取景。拍寫真費用另計（依方案）。",
+      tags:[{k:"tip",t:"拍寫真另計"}],
+      guide:"淺草寺雷門大紅燈籠與仲見世通是經典背景；清晨或傍晚人較少、光線柔。穿和服走巷弄更有味道。"},
+    {id:"d3f", t:"14:00", c:"exp", w:"me_sis", title:"拍拍貼 プリクラ", place:"淺草 ゲームセンター", cost:500, d:"穿和服拍超可愛！遊戲中心最新機種，一組 ¥400～500。"},
+    {id:"d3g", t:"14:30", c:"move", w:"all", title:"前往藏前", place:"藏前站", d:"都營淺草線 淺草→藏前（10分）或徒步 20 分。"},
+    {id:"d3h", t:"14:30", c:"shop", w:"all", title:"藏前文青散步", place:"藏前 カキモリ", d:"文青咖啡與手作雜貨，適合穿和服散步：Dandelion Chocolate（¥800）、カキモリ 自製筆記本（¥3,000 起）、SyuRo、from afar。",
+      tags:[{k:"eat",t:"Dandelion Chocolate"},{k:"buy",t:"カキモリ 客製筆記本"}],
+      guide:"藏前被稱為「東京的布魯克林」，舊問屋街轉型成文青聚落。カキモリ 可自選封面、內頁、環圈組裝專屬筆記本，是極具紀念性的伴手禮。"},
+    {id:"d3i", t:"15:30", c:"see", w:"all", title:"隅田川河畔散步", place:"隅田川 藏前", d:"隅田川 + 晴空塔遠景，姊妹和服拍照超美。"},
+    {id:"d3j", t:"16:45", c:"exp", w:"me_sis", title:"回淺草歸還和服", place:"淺草 和服レンタル", d:"17:15 歸還完成。"},
+    {id:"d3k", t:"17:30", c:"eat", w:"all", title:"晚餐：淺草／藏前周邊", place:"淺草今半 國際通本店", cost:1500, d:"藏前「結わえる」糙米定食 ／ 淺草「淺草今半」壽喜燒 或 老店蕎麥麵。",
+      tags:[{k:"eat",t:"淺草今半 壽喜燒"}]},
+    {id:"d3l", t:"19:00", c:"move", w:"all", title:"回六本木飯店", place:"六本木站", cost:250, d:"淺草→六本木（銀座線轉日比谷線，25分・¥250）。"}
+   ]},
+  /* ===== DAY 4 ===== */
+  {id:"d4", date:"2026-08-10", md:"8/10", wd:"一",
+   title:"換飯店 + 分頭行動日",
+   wx:{area:"東京・池袋", lat:35.7295, lon:139.7109, hi:33, lo:26},
+   note:"<b>媽+妹 Day 4</b>：交通 ¥630 + 天鵝船 ¥350 + 餐飲 ¥3,700 ≈ <b>¥5,000/人</b><br><b>我 Day 4</b>：交通 ¥540 + 票 ¥4,500～7,000 + 餐飲 ¥2,000 ≈ <b>¥7,000～9,500</b>",
+   items:[
+    {id:"d4a", t:"8:30", c:"move", w:"all", title:"六本木退房，行李前往大塚", place:"OMO5 東京大塚 by 星野集團", cost:340, d:"日比谷線 六本木→恵比壽 → JR山手線→大塚（25分・¥340）。",
+      tags:[{k:"tip",t:"Comfort Inn 退房 10:00"}]},
+    {id:"d4b", t:"9:00", c:"stay", w:"all", title:"OMO5 大塚 寄放行李", place:"OMO5 東京大塚 by 星野集團", d:"Check-in 15:00，可先寄放行李再出發。"},
+    {id:"d4c", t:"9:30", c:"move", w:"me", title:"前往渋谷", place:"渋谷站", cost:200, d:"JR山手線 大塚→渋谷（18分・¥200）。"},
+    {id:"d4d", t:"9:30", c:"oshi", w:"me", title:"NEO KASSEN 2026 領手環", place:"Spotify O-EAST 渋谷", d:"NEO JAPONISM 主辦・渋谷多會場 circuit 型女子偶像音樂祭。"},
+    {id:"d4e", t:"11:00", c:"oshi", w:"me", title:"開演・各會場跑場", place:"clubasia 渋谷", cost:4500,
+      d:"會場：Spotify O-EAST／O-WEST／O-nest／duo／WOMB／clubasia 等。一般票約 ¥4,000～6,500（+1D ¥600）。約 20:00 結束。",
+      tags:[{k:"book",t:"NEO KASSEN 票（楽天チケット／官網）"}], book:{need:true, code:""},
+      guide:"circuit（循環）型音樂祭：一張票可在渋谷數間 live house 間自由跑場看演出。建議先排好想看的團與場次動線，注意各會場入場整理番號。"},
+    {id:"d4f", t:"20:00", c:"move", w:"me", title:"活動結束，回 OMO5 大塚", place:"OMO5 東京大塚 by 星野集團"},
+    {id:"d4g", t:"10:00", c:"move", w:"mom_sis", title:"前往吉祥寺", place:"吉祥寺站", cost:400, d:"JR山手線 大塚→新宿 → JR中央線→吉祥寺（30分・¥400），直達不換車。"},
+    {id:"d4h", t:"10:30", c:"see", w:"mom_sis", title:"井之頭恩賜公園", place:"井之頭恩賜公園", cost:350, d:"天鵝彩船約 30 分（¥700/船，2 人分攤）。",
+      tags:[{k:"see",t:"天鵝船"}],
+      guide:"吉祥寺人氣綠地，池上天鵝船是招牌；三鷹之森吉卜力美術館亦在園區一隅（需預約）。樹蔭多，夏天散步舒服。"},
+    {id:"d4i", t:"11:30", c:"eat", w:"mom_sis", title:"午餐：吉祥寺「いせや」炸肉餅", place:"いせや 公園店 吉祥寺", cost:1200,
+      tags:[{k:"eat",t:"いせや 炸肉餅 メンチカツ"}]},
+    {id:"d4j", t:"12:30", c:"move", w:"mom_sis", title:"搭 JR 到池袋", place:"池袋站", cost:230, d:"JR中央線 吉祥寺→池袋（20分・¥230）。"},
+    {id:"d4k", t:"13:00", c:"shop", w:"mom_sis", title:"池袋購物", place:"Pokemon Center MEGA TOKYO 池袋", d:"Pokémon Center MEGA Tokyo、Bic Camera 池袋本店、乙女路（Animate）、Q plaza、東武百貨；商場有大型扭蛋牆。",
+      tags:[{k:"buy",t:"Pokémon 周邊"},{k:"buy",t:"乙女路 動漫周邊"}],
+      guide:"池袋是動漫與女性向（乙女）文化重鎮。乙女路（Otome Road）聚集 Animate 與二手同人店；Bic Camera 可比價家電並退稅。"},
+    {id:"d4l", t:"17:30", c:"eat", w:"mom_sis", title:"晚餐：池袋「無敵家」", place:"無敵家 池袋", cost:2500, d:"約 ¥2,500/人。",
+      tags:[{k:"eat",t:"無敵家"}],
+      guide:"※「無敵家」是池袋知名豚骨拉麵名店（常需排隊），濃厚系代表。原行程註記為燒肉，出發前建議再確認店家與品項。"},
+    {id:"d4m", t:"18:30", c:"move", w:"mom_sis", title:"回 OMO5 大塚", place:"OMO5 東京大塚 by 星野集團", d:"JR 池袋→大塚，1 站 3 分！"}
+   ]},
+  /* ===== DAY 5 ===== */
+  {id:"d5", date:"2026-08-11", md:"8/11", wd:"二・祝",
+   title:"新宿御苑+明治神宮 → 分開 → 浴衣花火",
+   wx:{area:"東京・新宿", lat:35.6896, lon:139.7006, hi:33, lo:26},
+   note:"<b>我 Day 5</b>：交通 ¥1,090 + 御苑 ¥500 + 接睫毛 ¥5,000～8,000 + 花火 ¥5,000 + 餐飲 ¥3,300 ≈ <b>¥15,000～18,000</b><br><b>媽+妹 Day 5</b>：交通 ¥900 + 御苑 ¥500 + 花火 ¥5,000 + 餐飲 ¥2,500 ≈ <b>¥9,000/人</b>",
+   items:[
+    {id:"d5a", t:"9:30", c:"move", w:"all", title:"前往新宿", place:"新宿御苑", cost:200, d:"JR山手線 大塚→新宿（12分・¥200）。"},
+    {id:"d5b", t:"10:00", c:"see", w:"all", title:"新宿御苑散步", place:"新宿御苑", cost:500, d:"入園 ¥500/人。綠意盎然、涼爽，媽媽會喜歡。",
+      tags:[{k:"see",t:"入園 ¥500"}],
+      guide:"原為江戶大名屋敷與皇室庭園，今為國民公園。融合日式、英式、法式三種庭園風格，是新宿摩天樓旁的綠洲。"},
+    {id:"d5c", t:"11:30", c:"eat", w:"all", title:"午餐：思出橫丁／NEWoMan", place:"思い出横丁 新宿", cost:1500, d:"昭和氛圍小巷 或 NEWoMan 餐廳。"},
+    {id:"d5d", t:"13:00", c:"move", w:"all", title:"搭 JR 到原宿", place:"原宿站", cost:150, d:"JR 新宿→原宿（1站・¥150）。"},
+    {id:"d5e", t:"13:15", c:"see", w:"all", title:"明治神宮森林步道", place:"明治神宮", d:"免費。莊嚴森林涼爽，下午較舒適。",
+      tags:[{k:"see",t:"免費"}],
+      guide:"祭祀明治天皇與昭憲皇太后，約 10 萬棵人造森林環抱，是都心難得的靜謐神域。參道碎石路與大鳥居非常上鏡。"},
+    {id:"d5f", t:"14:00", c:"exp", w:"all", title:"三人分開行動", d:"傍晚於 OMO5 大塚會合換浴衣。",
+      tags:[{k:"tip",t:"傍晚 OMO5 會合"}]},
+    {id:"d5g", t:"14:00", c:"move", w:"me", title:"前往池袋（接睫毛）", place:"池袋站", cost:240, d:"副都心線 明治神宮前→池袋（15分・¥240）。"},
+    {id:"d5h", t:"14:30", c:"eat", w:"me", title:"池袋輕食／咖啡", place:"池袋站", cost:800},
+    {id:"d5i", t:"15:00", c:"exp", w:"me", title:"M.O.D 池袋店 接睫毛", place:"M.O.D 池袋店", cost:6500, d:"約 1.5～2 小時，費用約 ¥5,000～8,000。",
+      tags:[{k:"book",t:"M.O.D 必須提前預約！"}], book:{need:true, code:""},
+      guide:"日系接睫毛（まつエク）沙龍，需事前預約並告知想要的捲度／根數。建議當天素眼前往，做完當下避免碰水。"},
+    {id:"d5j", t:"17:00", c:"move", w:"me", title:"結束回 OMO5 大塚", place:"OMO5 東京大塚 by 星野集團", cost:150, d:"JR 池袋→大塚（1站 3分・¥150）。"},
+    {id:"d5k", t:"14:00", c:"move", w:"mom_sis", title:"原宿返回新宿", place:"新宿站", cost:150, d:"JR 原宿→新宿（1站・¥150）。"},
+    {id:"d5l", t:"14:15", c:"shop", w:"mom_sis", title:"新宿百貨購物", place:"伊勢丹 新宿本店", d:"伊勢丹新宿本店、LUMINE、NEWoMan、Bic Camera 新宿東口。找咖啡廳休息，穿浴衣前別太累。",
+      guide:"伊勢丹新宿本店是日本百貨天花板，B1F 食品館（デパ地下）甜點伴手禮夢幻。"},
+    {id:"d5m", t:"16:30", c:"move", w:"mom_sis", title:"回 OMO5 大塚", place:"OMO5 東京大塚 by 星野集團", cost:200, d:"JR 新宿→大塚（山手線 12分・¥200）。"},
+    {id:"d5n", t:"17:00", c:"exp", w:"all", title:"OMO5 集合換浴衣", place:"OMO5 東京大塚 by 星野集團", d:"17:00～17:30 換上浴衣，看花火超有夏日氣氛！",
+      tags:[{k:"tip",t:"浴衣可自帶或東京租借，提前準備"}]},
+    {id:"d5o", t:"17:30", c:"move", w:"all", title:"出發前往花火會場", place:"南砂町站", cost:350, d:"JR 大塚→秋葉原 → 總武線轉錦糸町 → 東西線轉南砂町（35分・¥350）。"},
+    {id:"d5p", t:"18:15", c:"move", w:"all", title:"南砂町站 → 會場", place:"荒川・砂町水邊公園", d:"徒步 15 分到會場，途中便利商店買飲料、輕食充飢。"},
+    {id:"d5q", t:"19:10", c:"see", w:"all", title:"江東花火大會", place:"荒川・砂町水邊公園", cost:5000,
+      d:"19:10～20:00 約 6,000 發！會場：荒川・砂町水邊公園（葛西橋與清砂大橋之間）。20:15 建議等 20 分再離場避人潮，21:00 回 OMO5。",
+      tags:[{k:"book",t:"指定席 ¥5,000/人（チケットぴあ）"},{k:"see",t:"約 6,000 發"}], book:{need:true, code:""},
+      guide:"江東花火大會於荒川河畔施放，約 6,000 發、節奏明快。指定席需提前透過チケットぴあ購票；自由區要早卡位。記得帶野餐墊與防蚊。"}
+   ]},
+  /* ===== DAY 6 ===== */
+  {id:"d6", date:"2026-08-12", md:"8/12", wd:"三",
+   title:"鎌倉・江之島 + 唐吉訶德大採買",
+   wx:{area:"鎌倉・江之島", lat:35.3092, lon:139.4870, hi:31, lo:25},
+   note:"<b>Day 6 預估</b>：交通 ¥2,850 + 門票 ¥1,200 + 餐飲 ¥3,500 + 採買另計 ≈ <b>¥7,500～8,000/人</b>（未含採買）",
+   items:[
+    {id:"d6a", t:"7:30", c:"move", w:"all", title:"出發前往鎌倉", place:"鎌倉站", cost:1150, d:"JR山手線 大塚→東京站（20分・¥200）→ JR橫須賀線 東京→鎌倉（60分・¥950）。"},
+    {id:"d6b", t:"9:00", c:"see", w:"all", title:"鎌倉大佛（高德院）", place:"鎌倉大佛 高德院", cost:300, d:"門票 ¥300。",
+      tags:[{k:"see",t:"青銅大佛・1252 年"}],
+      guide:"高德院的阿彌陀如來青銅坐像，高約 11.3 公尺、重約 121 噸，建於 1252 年。原本有殿堂，毀於海嘯後成為露天大佛，可付費入佛像內部參觀。"},
+    {id:"d6c", t:"10:00", c:"see", w:"all", title:"長谷寺", place:"長谷寺 鎌倉", cost:400, d:"門票 ¥400，海景觀音。",
+      tags:[{k:"see",t:"海景・繡球花"}],
+      guide:"供奉日本最大級木造十一面觀音。見晴台可眺望由比濱海岸，梅雨季繡球花步道聞名，境內亦有可愛的良緣地藏。"},
+    {id:"d6d", t:"11:30", c:"eat", w:"all", title:"午餐：長谷「しらす問屋とびっちょ」", place:"しらす問屋 とびっちょ 江ノ島本店", cost:1500, d:"湘南名物魩仔魚（しらす）丼。",
+      tags:[{k:"eat",t:"生／釜揚 しらす丼"}],
+      guide:"湘南名物吻仔魚丼專門店，分生しらす（需當日新鮮捕獲）與釜揚（汆燙）兩種，淋上醬油與蛋黃超鮮。"},
+    {id:"d6e", t:"12:30", c:"move", w:"all", title:"江之電沿海", place:"江ノ電 鎌倉駅", cost:800, d:"江之電一日券 ¥800，沿海單軌電車超美。"},
+    {id:"d6f", t:"12:30", c:"see", w:"all", title:"鎌倉高校前平交道", place:"鎌倉高校前駅", d:"《灌籃高手》片頭經典平交道，海與電車同框。",
+      guide:"江之電「鎌倉高校前」平交道是《SLAM DUNK 灌籃高手》片頭名場景，平交道後方就是湘南海。拍照請注意往來車輛與當地居民。"},
+    {id:"d6g", t:"13:00", c:"see", w:"all", title:"江之島", place:"江之島", cost:500, d:"海景、岩屋洞窟 ¥500；江島神社、海蠟燭展望燈塔。",
+      guide:"江之島是相模灣上的小島，江島神社供奉弁財天，島背面的岩屋洞窟由海蝕形成、富傳說色彩。可一路走到島尾看海。"},
+    {id:"d6h", t:"17:00", c:"see", w:"all", title:"江之島看夕陽", place:"江之島", d:"傍晚海景與夕陽。"},
+    {id:"d6i", t:"18:00", c:"eat", w:"all", title:"晚餐：江之島海鮮／鎌倉小町通", place:"小町通り 鎌倉", cost:2000},
+    {id:"d6j", t:"19:00", c:"move", w:"all", title:"回東京 → 池袋", place:"池袋站", d:"江之電→JR 回東京→山手線到池袋（大塚前 1 站下車）。"},
+    {id:"d6k", t:"20:15", c:"shop", w:"all", title:"MEGA 唐吉訶德 池袋駅前店 大採買", place:"MEGA ドン・キホーテ 池袋駅前店", d:"藥妝、零食、伴手禮、生活雜貨一次買齊。池袋東口徒步 1 分，多層樓超大間。",
+      tags:[{k:"buy",t:"藥妝／零食／伴手禮一次買齊"},{k:"tax",t:"滿 ¥5,000 可退稅（帶護照）"}],
+      guide:"唐吉訶德（ドンキ）是日本最強深夜激安殿堂，品項從藥妝零食到家電應有盡有。池袋駅前店規模大、可退稅，適合行程尾聲一次掃貨。"},
+    {id:"d6l", t:"21:30", c:"stay", w:"all", title:"回 OMO5 大塚 + 打包", place:"OMO5 東京大塚 by 星野集團", d:"JR 池袋→大塚 1 站 3 分；21:45 整理行李、打包。"}
+   ]},
+  /* ===== DAY 7 ===== */
+  {id:"d7", date:"2026-08-13", md:"8/13", wd:"四",
+   title:"回程：16:20 NRT → 19:00 TPE",
+   wx:{area:"成田機場", lat:35.7720, lon:140.3929, hi:32, lo:25},
+   note:"<b>Day 7 預估</b>：交通 ¥2,670 + 餐飲 ¥1,500 ≈ <b>¥4,500/人</b>",
+   items:[
+    {id:"d7a", t:"9:00", c:"eat", w:"all", title:"飯店附近吃早餐", place:"大塚站"},
+    {id:"d7b", t:"10:30", c:"stay", w:"all", title:"退房", place:"OMO5 東京大塚 by 星野集團", d:"OMO5 退房時間 11:00。"},
+    {id:"d7c", t:"11:00", c:"shop", w:"all", title:"大塚散步／池袋最後採買", place:"池袋站", d:"最後採買、退稅。"},
+    {id:"d7d", t:"12:00", c:"move", w:"all", title:"前往成田機場", place:"成田國際機場", cost:2670, d:"JR山手線 大塚→日暮里（8分・¥150）→ Skyliner→成田（41分・¥2,520）。約 50 分、¥2,670。",
+      tags:[{k:"tip",t:"提前 3 小時到機場"}]},
+    {id:"d7e", t:"13:00", c:"move", w:"all", title:"抵達成田機場", place:"成田國際機場", d:"機場內最後購物、退稅。"},
+    {id:"d7f", t:"16:20", c:"move", w:"all", title:"起飛 NRT → TPE", place:"成田國際機場", d:"16:20 起飛。"},
+    {id:"d7g", t:"19:00", c:"move", w:"all", title:"抵達台北桃園", place:"台灣桃園國際機場", d:"19:00 抵達，回到家！"}
+   ]}
+ ],
+ flights:[
+  {id:"f1", dir:"去程", date:"2026-08-07", wd:"五", from:"TPE 桃園", to:"NRT 成田", dep:"08:30", arr:"12:55", airline:"", no:"", seat:"", term:"", code:""},
+  {id:"f2", dir:"回程", date:"2026-08-13", wd:"四", from:"NRT 成田", to:"TPE 桃園", dep:"16:20", arr:"19:00", airline:"", no:"", seat:"", term:"", code:""}
+ ],
+ hotels:[
+  {id:"h1", name:"Comfort Inn Tokyo Roppongi", nights:"8/7・8/8・8/9（前 3 晚）", station:"都營大江戶線／日比谷線 六本木站", cin:"15:00", cout:"10:00", place:"Comfort Inn Tokyo Roppongi", code:""},
+  {id:"h2", name:"OMO5 東京大塚 by 星野集團", nights:"8/10・8/11・8/12（後 3 晚）", station:"JR山手線 大塚站", cin:"15:00", cout:"11:00", place:"OMO5 東京大塚 by 星野集團", code:""}
+ ],
+ contacts:[
+  {id:"c1", name:"警察（事件・事故）", phone:"110", note:"日本全國通用", lock:true},
+  {id:"c2", name:"火災・急病・救護車", phone:"119", note:"日本全國通用", lock:true},
+  {id:"c3", name:"Japan Visitor Hotline（JNTO）", phone:"050-3816-2787", note:"24h 中／英／韓，旅客諮詢與緊急", lock:true},
+  {id:"c4", name:"駐日台北經濟文化代表處", phone:"+81-3-3280-7811", note:"代表號（東京）", lock:true},
+  {id:"c5", name:"駐日代表處 急難救助專線", phone:"+81-80-6557-8796", note:"限車禍／搶劫／生命安危等緊急；另 +81-80-6552-4764", lock:true},
+  {id:"c6", name:"旅外國人急難救助全球免付費", phone:"001-010-800-0885-0095", note:"自日本以 KDDI 撥打", lock:true},
+  {id:"c7", name:"信用卡掛失（自填）", phone:"", note:"出發前填入發卡行海外掛失電話"},
+  {id:"c8", name:"旅平險 24h 服務（自填）", phone:"", note:"保險公司海外急難電話"}
+ ],
+ packing:[
+  {id:"p1", txt:"護照、機票、住宿訂房確認", done:false},
+  {id:"p2", txt:"陽傘、防曬、水壺、手持電風扇（8 月 35°C+）", done:false},
+  {id:"p3", txt:"浴衣（8/11 花火大會，可自帶或東京租借）", done:false},
+  {id:"p4", txt:"現金 ¥80,000（三人共帶，約 NT$16,000）", done:false},
+  {id:"p5", txt:"手機 Suica（行動支付，免買實體卡）", done:false},
+  {id:"p6", txt:"換飯店：8/10 早上六本木退房→OMO5 大塚寄行李", done:false},
+  {id:"p7", txt:"退稅備護照（同店滿 ¥5,000）", done:false}
+ ],
+ shopping:[
+  {id:"s1", name:"二木の菓子 零食組合", cat:"零食", price:"", place:"阿美橫丁", photo:"", bought:false},
+  {id:"s2", name:"伴手禮零食大採買", cat:"伴手禮", price:"", place:"MEGA 唐吉訶德 池袋", photo:"", bought:false},
+  {id:"s3", name:"藥妝（面膜／藥品）", cat:"藥妝", price:"", place:"唐吉訶德／Bic Camera", photo:"", bought:false},
+  {id:"s4", name:"Pokémon 周邊", cat:"周邊", price:"", place:"Pokémon Center 池袋", photo:"", bought:false},
+  {id:"s5", name:"カキモリ 客製筆記本", cat:"文具", price:"", place:"藏前", photo:"", bought:false}
+ ],
+ shopFilter:"all",
+ budget:{
+  rate:0.21, cash:80000,
+  targets:[
+   {who:"mom", label:"媽媽", min:40000, max:44000, note:""},
+   {who:"sis", label:"妹妹", min:45000, max:50000, note:"含和服"},
+   {who:"me",  label:"我",  min:54000, max:62000, note:"含接睫毛+和服"}
+  ],
+  expenses:[]
+ }
+};}
+
+var SHOP_CATS = ["藥妝","零食","伴手禮","服飾","美妝","周邊","文具","3C家電","雜貨","其他"];
+var EXP_CATS = ["交通","餐飲","門票","購物","住宿","其他"];
+
+/* =========================================================
+   狀態 / 持久化
+   ========================================================= */
+var LS_KEY = "tokyoTrip_v1";
+var state = loadState();
+
+function loadState(){
+  try{
+    var s = JSON.parse(localStorage.getItem(LS_KEY));
+    if(s && s._v === 1) return s;
+  }catch(e){}
+  return defaultData();
+}
+function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){ toast("儲存空間已滿，請刪除部分照片"); } }
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+
+/* =========================================================
+   工具函式
+   ========================================================= */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
+function attr(s){ return esc(s); }
+function yen(n){ if(n==null||n==="") return ""; var x=Number(n); if(isNaN(x)) return esc(n); return "¥"+x.toLocaleString("ja-JP"); }
+function twd(n){ var r=state.budget.rate||0.21; return "≈ NT$"+Math.round(n*r).toLocaleString(); }
+function mapUrl(place){ return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(place); }
+function findDay(id){ return state.days.filter(function(d){return d.id===id;})[0]; }
+function findItem(day, id){ return day.items.filter(function(i){return i.id===id;})[0]; }
+
+function toast(msg){
+  var t=$("toast"); t.textContent=msg; t.classList.add("on");
+  clearTimeout(toast._t); toast._t=setTimeout(function(){ t.classList.remove("on"); },1900);
+}
+
+/* WMO 天氣代碼 → emoji + 中文 */
+function wmo(code){
+  var m={0:["☀️","晴"],1:["🌤️","晴時多雲"],2:["⛅","多雲"],3:["☁️","陰"],
+    45:["🌫️","霧"],48:["🌫️","霧淞"],51:["🌦️","毛毛雨"],53:["🌦️","毛毛雨"],55:["🌧️","毛毛雨"],
+    61:["🌧️","小雨"],63:["🌧️","雨"],65:["🌧️","大雨"],66:["🌧️","凍雨"],67:["🌧️","凍雨"],
+    71:["🌨️","小雪"],73:["🌨️","雪"],75:["❄️","大雪"],77:["🌨️","霰"],
+    80:["🌦️","陣雨"],81:["🌧️","陣雨"],82:["⛈️","強陣雨"],85:["🌨️","陣雪"],86:["❄️","強陣雪"],
+    95:["⛈️","雷雨"],96:["⛈️","雷雨冰雹"],99:["⛈️","強雷雨"]};
+  return m[code]||["🌡️","—"];
+}
+
+/* =========================================================
+   天氣（Open-Meteo，免金鑰；超出預報期改用 8 月氣候參考）
+   ========================================================= */
+var wxCache = {};
+try{ wxCache = JSON.parse(localStorage.getItem("tokyoWx")||"{}"); }catch(e){ wxCache={}; }
+
+function fetchWeather(day, cb){
+  var key = day.wx.lat.toFixed(2)+","+day.wx.lon.toFixed(2);
+  var c = wxCache[key];
+  if(c && (Date.now()-c.ts) < 3*3600*1000){ cb(buildWx(day, c.data)); return; }
+  var url = "https://api.open-meteo.com/v1/forecast?latitude="+day.wx.lat+"&longitude="+day.wx.lon+
+    "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max"+
+    "&current=temperature_2m,weather_code,relative_humidity_2m&timezone=Asia%2FTokyo&forecast_days=16";
+  fetch(url).then(function(r){return r.json();}).then(function(data){
+    wxCache[key]={ts:Date.now(), data:data};
+    try{ localStorage.setItem("tokyoWx", JSON.stringify(wxCache)); }catch(e){}
+    cb(buildWx(day, data));
+  }).catch(function(){ cb(buildWx(day, null)); });
+}
+
+function buildWx(day, data){
+  var res = {area:day.wx.area, live:false};
+  if(data && data.daily && data.daily.time){
+    var idx = data.daily.time.indexOf(day.date);
+    if(idx>-1){
+      res.live=true; res.code=data.daily.weather_code[idx];
+      res.hi=Math.round(data.daily.temperature_2m_max[idx]);
+      res.lo=Math.round(data.daily.temperature_2m_min[idx]);
+      res.pop=data.daily.precipitation_probability_max[idx];
+    }
+  }
+  if(!res.live){
+    res.code=2; res.hi=day.wx.hi; res.lo=day.wx.lo; res.season=true;
+    if(data && data.current){
+      res.curTemp=Math.round(data.current.temperature_2m);
+      res.curCode=data.current.weather_code;
+      res.hum=data.current.relative_humidity_2m;
+    }
+  } else if(data && data.current){
+    res.hum=data.current.relative_humidity_2m;
+  }
+  return res;
+}
+
+function wxCardHTML(loading){
+  if(loading) return '<div class="wx skeleton" id="wxCard"><div class="ico">🌡️</div><div class="mid"><div class="place">天氣載入中…</div><div class="temp">—°</div></div></div>';
+  return '<div class="wx" id="wxCard"></div>';
+}
+function renderWx(day){
+  var el=$("wxCard"); if(!el) return;
+  fetchWeather(day, function(w){
+    var el2=$("wxCard"); if(!el2) return;
+    var ic = wmo(w.code)[0], desc = wmo(w.code)[1];
+    var src = w.live ? '<span class="src live">即時預報</span>' : '<span class="src">8 月氣候參考</span>';
+    var meta='';
+    if(w.live){
+      if(w.pop!=null) meta+='<span>降雨 '+w.pop+'%</span>';
+      if(w.hum!=null) meta+='<span>濕度 '+w.hum+'%</span>';
+      meta+='<span>體感悶熱・防曬</span>';
+    }else{
+      if(w.curTemp!=null) meta+='<span>目前當地 '+wmo(w.curCode)[0]+' '+w.curTemp+'°</span>';
+      meta+='<span>8 月東京 35°C＋・濕熱多陣雨</span>';
+    }
+    el2.classList.remove("skeleton");
+    el2.innerHTML =
+      '<div class="ico">'+ic+'</div>'+
+      '<div class="mid">'+
+        '<div class="place">📍 '+esc(w.area)+'</div>'+
+        '<div class="temp">'+w.hi+'°<small> / '+w.lo+'°</small></div>'+
+        '<div class="desc">'+esc(desc)+'</div>'+
+        '<div class="meta">'+meta+'</div>'+
+      '</div>'+ src;
+  });
+}
+
+/* =========================================================
+   行程 tab
+   ========================================================= */
+function personMatch(itemWho){
+  var p = state.ui.person;
+  if(p==="all") return true;
+  return (WHO[itemWho]||WHO.all).members.indexOf(p) > -1;
+}
+function whoBadge(w){
+  var o = WHO[w]||WHO.all;
+  return '<span class="who '+o.cls+'">'+esc(o.label)+'</span>';
+}
+function tagHTML(tags){
+  if(!tags||!tags.length) return "";
+  var h = tags.map(function(t){
+    var m=TAGS[t.k]||TAGS.tip;
+    return '<span class="tg" style="color:'+m.color+';background:'+m.bg+'"><b>'+esc(m.name)+'</b>'+esc(t.t)+'</span>';
+  }).join("");
+  return '<div class="tags">'+h+'</div>';
+}
+function itemHTML(day, it){
+  var m = CATS[it.c]||CATS.see;
+  var h = '<div class="item" data-id="'+it.id+'">';
+  h += '<div class="time"><b>'+esc(it.t)+'</b></div>';
+  h += '<div class="card" style="--cc:'+m.c+'">';
+  h += '<div class="card-head">';
+  h += '<span class="cat-ico" style="background:'+m.cs+'">'+m.ic+'</span>';
+  h += '<span class="card-title">'+esc(it.title)+'</span>';
+  h += whoBadge(it.w);
+  h += '<button class="more" data-act="item-menu" data-day="'+day.id+'" data-id="'+it.id+'" aria-label="更多">⋯</button>';
+  h += '</div>';
+  if(it.d) h += '<div class="card-detail">'+esc(it.d)+'</div>';
+  if(it.cost) h += '<div class="card-cost">預估 '+yen(it.cost)+' /人</div>';
+  h += tagHTML(it.tags);
+  if(it.place){
+    h += '<div class="card-actions"><a class="navbtn" href="'+attr(mapUrl(it.place))+'" target="_blank" rel="noopener">📍 導航・'+esc(it.place)+'</a></div>';
+  }
+  if(it.guide){
+    h += '<details class="guide"><summary>📖 導遊攻略</summary><p>'+esc(it.guide)+'</p></details>';
+  }
+  if(it.book && it.book.need){
+    h += '<div class="book"><div class="lab">🔖 重要預約代號</div>'+
+         '<input type="text" value="'+attr(it.book.code||"")+'" placeholder="點此輸入訂位／預約確認碼…" '+
+         'data-act="book-code" data-day="'+day.id+'" data-id="'+it.id+'"></div>';
+  }
+  h += '</div></div>';
+  return h;
+}
+
+function renderPlan(){
+  var v=$("view-plan");
+  var day = findDay(state.ui.day) || state.days[0];
+  state.ui.day = day.id;
+
+  // day selector
+  var dchips = state.days.map(function(d,i){
+    return '<button class="daychip'+(d.id===day.id?" on":"")+'" data-act="set-day" data-id="'+d.id+'">'+
+      '<div class="n">DAY '+(i+1)+'</div><div class="d">'+esc(d.md)+'</div><div class="w">'+esc(d.wd)+'</div></button>';
+  }).join("");
+
+  // person segmented
+  function pbtn(val,label,color){
+    var on = state.ui.person===val?" on":"";
+    var dot = color?'<span class="dot" style="background:'+color+'"></span>':"";
+    return '<button class="'+on.trim()+'" data-act="set-person" data-v="'+val+'">'+dot+label+'</button>';
+  }
+  var seg = '<div class="seg">'+
+    pbtn("all","總覽","")+pbtn("me","我",PEOPLE.me.color)+
+    pbtn("mom","媽媽",PEOPLE.mom.color)+pbtn("sis","妹妹",PEOPLE.sis.color)+'</div>';
+
+  // category chips
+  var cchips = '<button class="chip'+(state.ui.cat==="all"?" on":"")+'" data-act="set-cat" data-v="all">全部</button>';
+  cchips += CAT_ORDER.map(function(k){
+    var m=CATS[k];
+    return '<button class="chip'+(state.ui.cat===k?" on":"")+'" data-act="set-cat" data-v="'+k+'"><span class="ic">'+m.ic+'</span>'+m.name+'</button>';
+  }).join("");
+
+  // items (filtered + sorted by time)
+  var items = day.items.filter(function(it){
+    if(!personMatch(it.w)) return false;
+    if(state.ui.cat!=="all" && it.c!==state.ui.cat) return false;
+    return true;
+  }).sort(function(a,b){ return timeVal(a.t)-timeVal(b.t); });
+
+  var list = items.length
+    ? '<div class="tl">'+items.map(function(it){return itemHTML(day,it);}).join("")+'</div>'
+    : '<div class="empty">這個篩選下沒有行程。<br>切換上方人物或分類看看 👀</div>';
+
+  v.innerHTML =
+    '<div class="daybar hscroll">'+dchips+'</div>'+
+    seg +
+    '<div class="chips hscroll">'+cchips+'</div>'+
+    wxCardHTML(true)+
+    '<div class="daytitle"><h2>'+esc(day.title)+'</h2></div>'+
+    list +
+    '<button class="addbtn" data-act="add-item" data-day="'+day.id+'">＋ 新增行程卡片</button>'+
+    (day.note?'<div class="daynote">'+day.note+'</div>':"");
+
+  renderWx(day);
+}
+function timeVal(t){
+  if(!t) return 9999;
+  var m=/(\d{1,2}):(\d{2})/.exec(t);
+  if(!m) return 0; // "整天" etc → top
+  return parseInt(m[1],10)*60+parseInt(m[2],10);
+}
+
+/* =========================================================
+   購物清單 tab
+   ========================================================= */
+function renderShop(){
+  var v=$("view-shop");
+  var list = state.shopping;
+  var bought = list.filter(function(s){return s.bought;}).length;
+  var totalKnown = list.reduce(function(a,s){ var n=Number(s.price); return a+(isNaN(n)?0:n); },0);
+
+  // filter chips
+  var f = state.shopFilter||"all";
+  var cats = ["all"].concat(SHOP_CATS);
+  var chips = cats.map(function(k){
+    var label = k==="all"?"全部":k;
+    return '<button class="chip'+(f===k?" on":"")+'" data-act="shop-filter" data-v="'+attr(k)+'">'+esc(label)+'</button>';
+  }).join("");
+
+  var shown = list.filter(function(s){ return f==="all"||s.cat===f; });
+  var rows = shown.length ? shown.map(shopItemHTML).join("") :
+    '<div class="empty">還沒有商品。<br>點下方「＋ 新增商品」開始列清單 🛍️</div>';
+
+  v.innerHTML =
+    '<div class="shop-stat">'+
+      '<div class="stat"><div class="num">'+list.length+'</div><div class="lab">想買</div></div>'+
+      '<div class="stat"><div class="num">'+bought+'</div><div class="lab">已購入</div></div>'+
+      '<div class="stat"><div class="num">'+(totalKnown?yen(totalKnown):"—")+'</div><div class="lab">已填金額</div></div>'+
+    '</div>'+
+    '<div class="chips hscroll">'+chips+'</div>'+
+    rows +
+    '<button class="addbtn" data-act="add-shop">＋ 新增商品</button>'+
+    '<div class="note-block">勾選左側圓圈標記已購入；點商品可編輯，可上傳照片方便核對品項與口味。</div>';
+}
+function shopItemHTML(s){
+  var ph = s.photo
+    ? '<div class="ph"><img src="'+attr(s.photo)+'" alt=""></div>'
+    : '<div class="ph">🛍️</div>';
+  var meta='<span class="scat">'+esc(s.cat||"其他")+'</span>';
+  if(s.price) meta+='<span class="sprice">'+yen(s.price)+'</span>';
+  if(s.place) meta+='<span class="splace">📍'+esc(s.place)+'</span>';
+  return '<div class="sitem'+(s.bought?" bought":"")+'" data-id="'+s.id+'">'+
+    '<button class="check" data-act="shop-toggle" data-id="'+s.id+'" aria-label="購入">✓</button>'+
+    ph +
+    '<div class="body" data-act="edit-shop" data-id="'+s.id+'">'+
+      '<div class="nm">'+esc(s.name)+'</div>'+
+      '<div class="mt">'+meta+'</div>'+
+    '</div></div>';
+}
+
+/* =========================================================
+   帳本 / 預算 tab
+   ========================================================= */
+function expSum(){
+  var per={me:0,mom:0,sis:0}, total=0;
+  state.budget.expenses.forEach(function(e){
+    var amt=Number(e.amt)||0; total+=amt;
+    if(e.who==="all"){ per.me+=amt/3; per.mom+=amt/3; per.sis+=amt/3; }
+    else if(per[e.who]!=null){ per[e.who]+=amt; }
+  });
+  return {per:per, total:total};
+}
+function renderBudget(){
+  var v=$("view-budget");
+  var s=expSum();
+  var rate=state.budget.rate||0.21;
+
+  var bars = state.budget.targets.map(function(t){
+    var spent=s.per[t.who]||0;
+    var pct=t.max?Math.min(100, Math.round(spent/t.max*100)):0;
+    var col=PEOPLE[t.who]?PEOPLE[t.who].color:"#888";
+    return '<div class="pr"><div class="t"><span>'+esc(t.label)+(t.note?' · '+esc(t.note):'')+
+      '</span><span>'+yen(Math.round(spent))+' / '+yen(t.max)+'</span></div>'+
+      '<div class="track"><div class="fill" style="width:'+pct+'%;background:'+col+'"></div></div></div>';
+  }).join("");
+
+  var top =
+    '<div class="bud-top">'+
+      '<div class="lab">目前已記錄支出</div>'+
+      '<div class="big">'+yen(Math.round(s.total))+'</div>'+
+      '<div class="twd">'+twd(s.total)+'（匯率 ¥1≈'+rate+'，可於設定調整）</div>'+
+      '<div class="bars">'+bars+'</div>'+
+    '</div>';
+
+  var exps = state.budget.expenses.slice().sort(function(a,b){ return (b.ts||0)-(a.ts||0); });
+  var elist = exps.length ? exps.map(expItemHTML).join("") :
+    '<div class="empty">還沒有記帳。<br>點下方「＋ 記一筆」開始記錄花費 💴</div>';
+
+  // per-day reference
+  var ref =
+    '<div class="sec-h"><span class="em">🎯</span><h2>每人總預估</h2><button class="act" data-act="edit-targets">編輯</button></div>'+
+    '<div class="panel">'+ state.budget.targets.map(function(t){
+      return '<div class="kv"><span class="k">'+esc(t.label)+(t.note?'（'+esc(t.note)+'）':'')+
+        '</span><span class="v">'+yen(t.min)+'～'+yen(t.max)+'</span></div>';
+    }).join("")+'</div>'+
+    '<div class="note-block">總預估約 NT$8,000～12,000/人（¥1≈0.2 概估）。不含機票、住宿、購物、拍寫真、浴衣、唐吉訶德採買、Day 2 朋友日。三人建議共帶現金 ¥'+(state.budget.cash||80000).toLocaleString()+'。</div>';
+
+  v.innerHTML =
+    top +
+    '<div class="sec-h"><span class="em">🧾</span><h2>記帳明細</h2><button class="act" data-act="add-exp">＋ 記一筆</button></div>'+
+    elist +
+    ref;
+}
+function expItemHTML(e){
+  var m=CATS_FOR_EXP(e.cat);
+  var whoLabel = e.who==="all"?"三人均分":(PEOPLE[e.who]?PEOPLE[e.who].name:"");
+  return '<div class="eitem" data-act="edit-exp" data-id="'+e.id+'">'+
+    '<div class="ed">'+m+'</div>'+
+    '<div class="eb"><div class="en">'+esc(e.item||"支出")+'</div>'+
+      '<div class="em2">'+esc(e.cat||"其他")+' · '+esc(whoLabel)+(e.date?' · '+esc(e.date):'')+'</div></div>'+
+    '<div class="ea">'+yen(e.amt)+'</div></div>';
+}
+function CATS_FOR_EXP(c){
+  var m={"交通":"🚃","餐飲":"🍜","門票":"🎟️","購物":"🛍️","住宿":"🛏️","其他":"💴"};
+  return m[c]||"💴";
+}
+
+/* =========================================================
+   工具 tab（航班 / 住宿 / 預約 / 緊急 / 行前）
+   ========================================================= */
+function renderTools(){
+  var v=$("view-tools");
+  var h="";
+
+  // 航班
+  h += '<div class="sec-h"><span class="em">✈️</span><h2>航班資訊</h2></div>';
+  h += state.flights.map(function(f){
+    return '<div class="info-card">'+
+      '<button class="edit" data-act="edit-flight" data-id="'+f.id+'">編輯</button>'+
+      '<div class="ttl">'+esc(f.dir)+' <span class="badge">'+esc(f.md||f.date)+'（'+esc(f.wd)+'）</span></div>'+
+      '<div class="line"><span class="lk">航段</span><span class="lv">'+esc(f.from)+' → '+esc(f.to)+'</span></div>'+
+      '<div class="line"><span class="lk">時間</span><span class="lv">'+esc(f.dep)+' － '+esc(f.arr)+'</span></div>'+
+      (f.airline||f.no?'<div class="line"><span class="lk">航班</span><span class="lv">'+esc(f.airline)+' '+esc(f.no)+'</span></div>':'')+
+      (f.seat?'<div class="line"><span class="lk">座位</span><span class="lv">'+esc(f.seat)+'</span></div>':'')+
+      (f.term?'<div class="line"><span class="lk">航廈</span><span class="lv">'+esc(f.term)+'</span></div>':'')+
+      (f.code?'<div class="line"><span class="lk">訂位</span><span class="lv">'+esc(f.code)+'</span></div>':'')+
+    '</div>';
+  }).join("");
+
+  // 住宿
+  h += '<div class="sec-h"><span class="em">🏨</span><h2>住宿資訊</h2></div>';
+  h += state.hotels.map(function(t){
+    return '<div class="info-card">'+
+      '<button class="edit" data-act="edit-hotel" data-id="'+t.id+'">編輯</button>'+
+      '<div class="ttl">'+esc(t.name)+'</div>'+
+      '<div class="line"><span class="lk">入住</span><span class="lv">'+esc(t.nights)+'</span></div>'+
+      '<div class="line"><span class="lk">最近站</span><span class="lv">'+esc(t.station)+'</span></div>'+
+      '<div class="line"><span class="lk">時間</span><span class="lv">Check-in '+esc(t.cin)+' / Check-out '+esc(t.cout)+'</span></div>'+
+      (t.code?'<div class="line"><span class="lk">訂房</span><span class="lv">'+esc(t.code)+'</span></div>':'')+
+      '<div class="line"><span class="lk"></span><span class="lv"><a href="'+attr(mapUrl(t.place||t.name))+'" target="_blank" rel="noopener">📍 導航前往</a></span></div>'+
+    '</div>';
+  }).join("");
+
+  // 重要預約（自動彙整 + 可編輯代號）
+  var books=[];
+  state.days.forEach(function(d){ d.items.forEach(function(it){
+    if(it.book && it.book.need) books.push({day:d, it:it});
+  });});
+  h += '<div class="sec-h"><span class="em">🔖</span><h2>重要預約</h2></div>';
+  if(books.length){
+    h += '<div class="panel">'+ books.map(function(b){
+      var code=b.it.book.code;
+      return '<div class="kv"><span class="k">'+esc(b.day.md)+' '+esc(b.it.title)+'</span>'+
+        '<span class="v">'+(code?'<b style="color:#3F6296">'+esc(code)+'</b>':'<span class="muted">未填代號</span>')+'</span></div>';
+    }).join("")+'</div>'+
+    '<div class="note-block">於「行程」各卡片的 🔖 欄位可直接輸入預約／訂位確認碼，這裡會同步顯示。</div>';
+  }
+
+  // 緊急聯絡
+  h += '<div class="sec-h"><span class="em">🆘</span><h2>緊急聯絡電話</h2><button class="act" data-act="add-contact">＋ 新增</button></div>';
+  h += '<div class="panel">'+ state.contacts.map(function(c){
+    var ph = c.phone ? '<a href="tel:'+attr(c.phone.replace(/\s/g,""))+'" class="tel">'+esc(c.phone)+'</a>' : '<span class="muted">未填</span>';
+    return '<div class="kv" data-act="edit-contact" data-id="'+c.id+'"><span class="k" style="flex:1">'+esc(c.name)+
+      (c.note?'<br><span class="muted" style="font-size:11px;font-weight:500">'+esc(c.note)+'</span>':'')+
+      '</span><span class="v">'+ph+'</span></div>';
+  }).join("")+'</div>';
+
+  // 行前提醒 / 打包
+  h += '<div class="sec-h"><span class="em">🧳</span><h2>行前提醒・打包</h2><button class="act" data-act="add-pack">＋ 新增</button></div>';
+  h += '<div class="panel">'+ state.packing.map(function(p){
+    return '<div class="kv"><button class="check" data-act="pack-toggle" data-id="'+p.id+'" style="width:24px;height:24px;font-size:13px;'+
+      (p.done?'background:var(--c-see);border-color:var(--c-see);color:#fff':'')+'">✓</button>'+
+      '<span class="k" data-act="edit-pack" data-id="'+p.id+'" style="flex:1;text-align:left;'+(p.done?'text-decoration:line-through;color:var(--ink-3)':'')+'">'+esc(p.txt)+'</span></div>';
+  }).join("")+'</div>';
+
+  // 重點提醒（靜態知識）
+  h += '<div class="sec-h"><span class="em">📌</span><h2>重點提醒</h2></div>';
+  h += '<div class="panel">'+
+    kv("交通","手機 Suica 行動支付，免買實體卡；去程機場→六本木 ¥2,730、回程大塚→NRT ¥2,670")+
+    kv("8 月天氣","35°C+，陽傘、防曬、水壺、手持電風扇必備")+
+    kv("退稅","同一店滿 ¥5,000 可退稅，記得帶護照")+
+    kv("付款","能刷卡就刷（VISA/Master/JCB）；勝本拉麵、神社賽錢、扭蛋、拍貼、部分老店只收現金")+
+    kv("現金","建議三人共帶 ¥80,000（約 NT$16,000），不夠用 7-11／全家 ATM 領")+
+    '</div>';
+
+  v.innerHTML = h;
+}
+function kv(k,val){ return '<div class="kv"><span class="k" style="flex:none">'+esc(k)+'</span><span class="v" style="flex:1">'+esc(val)+'</span></div>'; }
+
+/* =========================================================
+   Sheet / 表單系統
+   ========================================================= */
+var sheetSubmit = null; // 目前表單送出時呼叫
+function openSheet(title, html){
+  $("sheetTitle").textContent = title;
+  $("sheetBody").innerHTML = html;
+  $("backdrop").classList.add("on");
+  $("sheet").classList.add("on");
+  $("sheetBody").scrollTop=0;
+}
+function closeSheet(){
+  $("backdrop").classList.remove("on");
+  $("sheet").classList.remove("on");
+  sheetSubmit=null;
+}
+function val(id){ var e=$(id); return e?e.value.trim():""; }
+
+function field(label, inner, hint){
+  return '<div class="field"><label>'+esc(label)+'</label>'+inner+
+    (hint?'<div class="hint">'+esc(hint)+'</div>':'')+'</div>';
+}
+function inp(id, v, ph, type){ return '<input id="'+id+'" type="'+(type||"text")+'" value="'+attr(v||"")+'" placeholder="'+attr(ph||"")+'">'; }
+function ta(id, v, ph){ return '<textarea id="'+id+'" placeholder="'+attr(ph||"")+'">'+esc(v||"")+'</textarea>'; }
+function sel(id, options, selected){
+  return '<select id="'+id+'">'+options.map(function(o){
+    return '<option value="'+attr(o[0])+'"'+(o[0]===selected?" selected":"")+'>'+esc(o[1])+'</option>';
+  }).join("")+'</select>';
+}
+function catOpts(){ return CAT_ORDER.map(function(k){ return [k, CATS[k].ic+" "+CATS[k].name]; }); }
+function whoOpts(){ return Object.keys(WHO).map(function(k){ return [k, WHO[k].label]; }); }
+
+/* ---- 行程卡片 表單 ---- */
+function itemForm(dayId, itemId){
+  var day=findDay(dayId);
+  var it = itemId ? findItem(day,itemId) : {t:"",c:"see",w:"all",title:"",place:"",d:"",cost:"",guide:"",tags:[],book:{need:false,code:""}};
+  var isNew = !itemId;
+  var h="";
+  h+= '<div class="frow">'+
+        field("時間", inp("f_t", it.t, "例 14:30"))+
+        field("分類", sel("f_c", catOpts(), it.c))+
+      '</div>';
+  h+= field("誰參加", sel("f_w", whoOpts(), it.w));
+  h+= field("標題", inp("f_title", it.title, "例 中華そば 勝本"));
+  h+= field("地點（導航用）", inp("f_place", it.place, "店名／站名，留空則不顯示導航"));
+  h+= field("說明", ta("f_d", it.d, "細節、交通方式、價格…"));
+  h+= field("預估花費 ¥/人", inp("f_cost", it.cost, "純數字，例 1200", "number"));
+  h+= field("導遊攻略（可留空）", ta("f_guide", it.guide, "景點故事、攻略小知識…"));
+  // tags editor
+  h+= '<div class="field"><label>亮顯標籤</label><div id="tagRows">'+
+        (it.tags||[]).map(tagRow).join("")+
+      '</div><button class="seg-pick" style="margin-top:6px"><span data-act="tag-add" class="chip">＋ 新增標籤</span></button></div>';
+  // booking
+  var bk = it.book||{need:false,code:""};
+  h+= '<div class="field"><label>'+
+      '<input type="checkbox" id="f_bookneed" '+(bk.need?"checked":"")+' style="width:auto;margin-right:7px;transform:scale(1.2)"> 需要事先預約（顯示預約代號欄）</label>'+
+      inp("f_bookcode", bk.code, "預約／訂位確認碼（可稍後填）")+'</div>';
+  h+= '<button class="btn btn-primary" data-act="submit-item" data-day="'+dayId+'" data-id="'+(itemId||"")+'">'+(isNew?"新增":"儲存")+'</button>';
+  if(!isNew) h+='<button class="btn btn-danger" data-act="del-item" data-day="'+dayId+'" data-id="'+itemId+'">刪除此卡片</button>';
+  h+= '<button class="btn btn-ghost" data-act="close-sheet">取消</button>';
+  openSheet(isNew?"新增行程":"編輯行程", h);
+}
+function tagRow(t){
+  t=t||{k:"see",t:""};
+  var o = Object.keys(TAGS).map(function(k){ return '<option value="'+k+'"'+(k===t.k?" selected":"")+'>'+TAGS[k].name+'</option>'; }).join("");
+  return '<div class="frow trow" style="margin-bottom:7px;align-items:center">'+
+    '<select class="tg-k" style="flex:none;width:90px">'+o+'</select>'+
+    '<input class="tg-t" type="text" value="'+attr(t.t)+'" placeholder="標籤文字" style="flex:1">'+
+    '<button class="more" data-act="tag-del" style="flex:none">✕</button></div>';
+}
+function collectTags(){
+  var rows=document.querySelectorAll("#tagRows .trow"), out=[];
+  rows.forEach(function(r){
+    var k=r.querySelector(".tg-k").value, txt=r.querySelector(".tg-t").value.trim();
+    if(txt) out.push({k:k,t:txt});
+  });
+  return out;
+}
+function submitItem(dayId, itemId){
+  var day=findDay(dayId);
+  var data={ t:val("f_t")||"—", c:val("f_c"), w:val("f_w"), title:val("f_title")||"未命名",
+    place:val("f_place"), d:val("f_d"), cost:val("f_cost"), guide:val("f_guide"), tags:collectTags(),
+    book:{ need:$("f_bookneed").checked, code:val("f_bookcode") } };
+  if(itemId){ var it=findItem(day,itemId); Object.keys(data).forEach(function(k){ it[k]=data[k]; }); }
+  else { data.id=uid(); day.items.push(data); }
+  save(); closeSheet(); renderPlan(); toast(itemId?"已更新":"已新增行程");
+}
+function itemMenu(dayId, itemId){
+  var day=findDay(dayId), it=findItem(day,itemId);
+  var h='<div class="asheet">';
+  h+='<div style="padding:4px 6px 8px;font-weight:700">'+esc(it.t)+' ・ '+esc(it.title)+'</div>';
+  if(it.place) h+='<a class="arow" href="'+attr(mapUrl(it.place))+'" target="_blank" rel="noopener"><span class="ai">📍</span>導航到「'+esc(it.place)+'」</a>';
+  h+='<button class="arow" data-act="edit-item" data-day="'+dayId+'" data-id="'+itemId+'"><span class="ai">✏️</span>編輯</button>';
+  h+='<button class="arow danger" data-act="del-item" data-day="'+dayId+'" data-id="'+itemId+'"><span class="ai">🗑️</span>刪除</button>';
+  h+='<button class="arow" data-act="close-sheet"><span class="ai">✕</span>取消</button>';
+  h+='</div>';
+  openSheet("行程選項", h);
+}
+function delItem(dayId,itemId){
+  var day=findDay(dayId);
+  day.items=day.items.filter(function(i){return i.id!==itemId;});
+  save(); closeSheet(); renderPlan(); toast("已刪除");
+}
+
+/* ---- 購物 表單 ---- */
+function shopForm(id){
+  var s = id ? state.shopping.filter(function(x){return x.id===id;})[0] : {name:"",cat:"伴手禮",price:"",place:"",photo:"",bought:false};
+  var pv = s.photo?'<div class="pv"><img src="'+attr(s.photo)+'"></div>':'<div class="pv">📷</div>';
+  var h="";
+  h+= field("商品名稱", inp("f_name", s.name, "例 白色戀人"));
+  h+= '<div class="frow">'+field("分類", sel("f_cat", SHOP_CATS.map(function(c){return [c,c];}), s.cat))+
+       field("價格 ¥", inp("f_price", s.price, "可留空", "number"))+'</div>';
+  h+= field("販售地點", inp("f_place", s.place, "例 唐吉訶德 池袋"));
+  h+= '<div class="field"><label>照片</label><div class="photo-pick">'+pv+
+      '<div style="flex:1"><input id="f_photo_file" type="file" accept="image/*" capture="environment" style="font-size:13px">'+
+      '<input type="hidden" id="f_photo" value="'+attr(s.photo)+'">'+
+      (s.photo?'<button class="chip" data-act="clear-photo" style="margin-top:8px">移除照片</button>':'')+'</div></div></div>';
+  h+= '<label style="display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:14px"><input type="checkbox" id="f_bought" '+(s.bought?"checked":"")+' style="transform:scale(1.3)"> 已購入</label>';
+  h+= '<button class="btn btn-primary" data-act="submit-shop" data-id="'+(id||"")+'">'+(id?"儲存":"新增")+'</button>';
+  if(id) h+='<button class="btn btn-danger" data-act="del-shop" data-id="'+id+'">刪除</button>';
+  h+= '<button class="btn btn-ghost" data-act="close-sheet">取消</button>';
+  openSheet(id?"編輯商品":"新增商品", h);
+  var fi=$("f_photo_file"); if(fi) fi.onchange=function(){ if(fi.files&&fi.files[0]) readPhoto(fi.files[0], function(d){ $("f_photo").value=d; var box=document.querySelector(".photo-pick .pv"); box.innerHTML='<img src="'+d+'">'; }); };
+}
+function submitShop(id){
+  var data={ name:val("f_name")||"未命名", cat:val("f_cat"), price:val("f_price"), place:val("f_place"),
+    photo:val("f_photo"), bought:$("f_bought").checked };
+  if(id){ var s=state.shopping.filter(function(x){return x.id===id;})[0]; Object.keys(data).forEach(function(k){s[k]=data[k];}); }
+  else { data.id=uid(); state.shopping.push(data); }
+  save(); closeSheet(); renderShop(); toast(id?"已更新":"已加入清單");
+}
+function readPhoto(file, cb){
+  var r=new FileReader();
+  r.onload=function(){ var img=new Image(); img.onload=function(){
+    var max=900, sc=Math.min(1, max/Math.max(img.width,img.height));
+    var c=document.createElement("canvas"); c.width=Math.round(img.width*sc); c.height=Math.round(img.height*sc);
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    cb(c.toDataURL("image/jpeg",0.78));
+  }; img.src=r.result; };
+  r.readAsDataURL(file);
+}
+
+/* ---- 記帳 表單 ---- */
+function expForm(id){
+  var e = id ? state.budget.expenses.filter(function(x){return x.id===id;})[0] : {item:"",cat:"餐飲",amt:"",who:"all",date:state.days[0].date.slice(5).replace("-","/")};
+  var whoO=[["all","三人均分"],["me","我"],["mom","媽媽"],["sis","妹妹"]];
+  var h="";
+  h+= field("項目", inp("f_item", e.item, "例 勝本拉麵"));
+  h+= '<div class="frow">'+field("金額 ¥", inp("f_amt", e.amt, "純數字", "number"))+
+       field("分類", sel("f_cat", EXP_CATS.map(function(c){return[c,c];}), e.cat))+'</div>';
+  h+= '<div class="frow">'+field("誰的花費", sel("f_who", whoO, e.who))+
+       field("日期", inp("f_date", e.date, "8/9"))+'</div>';
+  h+= '<button class="btn btn-primary" data-act="submit-exp" data-id="'+(id||"")+'">'+(id?"儲存":"記帳")+'</button>';
+  if(id) h+='<button class="btn btn-danger" data-act="del-exp" data-id="'+id+'">刪除</button>';
+  h+= '<button class="btn btn-ghost" data-act="close-sheet">取消</button>';
+  openSheet(id?"編輯支出":"記一筆", h);
+}
+function submitExp(id){
+  var data={ item:val("f_item")||"支出", amt:Number(val("f_amt"))||0, cat:val("f_cat"), who:val("f_who"), date:val("f_date") };
+  if(id){ var e=state.budget.expenses.filter(function(x){return x.id===id;})[0]; Object.keys(data).forEach(function(k){e[k]=data[k];}); }
+  else { data.id=uid(); data.ts=Date.now(); state.budget.expenses.push(data); }
+  save(); closeSheet(); renderBudget(); toast(id?"已更新":"已記帳");
+}
+function targetsForm(){
+  var b=state.budget, h="";
+  b.targets.forEach(function(t,i){
+    h+='<div class="frow">'+field(t.label+" 下限 ¥", inp("f_min"+i, t.min, "", "number"))+
+        field("上限 ¥", inp("f_max"+i, t.max, "", "number"))+'</div>';
+  });
+  h+= '<div class="frow">'+field("匯率 ¥1 = NT$", inp("f_rate", b.rate, "0.21", "number"))+
+       field("攜帶現金 ¥", inp("f_cash", b.cash, "80000", "number"))+'</div>';
+  h+= '<button class="btn btn-primary" data-act="submit-targets">儲存</button>';
+  h+= '<button class="btn btn-ghost" data-act="close-sheet">取消</button>';
+  openSheet("編輯預算", h);
+}
+function submitTargets(){
+  state.budget.targets.forEach(function(t,i){ t.min=Number(val("f_min"+i))||0; t.max=Number(val("f_max"+i))||0; });
+  state.budget.rate=Number(val("f_rate"))||0.21;
+  state.budget.cash=Number(val("f_cash"))||80000;
+  save(); closeSheet(); renderBudget(); toast("已更新預算");
+}
+
+/* ---- 航班 / 住宿 / 聯絡 / 打包 表單 ---- */
+function flightForm(id){
+  var f=state.flights.filter(function(x){return x.id===id;})[0]; var h="";
+  h+= field("方向", inp("f_dir", f.dir))+
+      '<div class="frow">'+field("出發", inp("f_from", f.from))+field("抵達", inp("f_to", f.to))+'</div>'+
+      '<div class="frow">'+field("起飛", inp("f_dep", f.dep))+field("降落", inp("f_arr", f.arr))+'</div>'+
+      '<div class="frow">'+field("航空公司", inp("f_airline", f.airline,"例 星宇/長榮"))+field("航班編號", inp("f_no", f.no))+'</div>'+
+      '<div class="frow">'+field("座位", inp("f_seat", f.seat))+field("航廈", inp("f_term", f.term))+'</div>'+
+      field("訂位代號", inp("f_code", f.code));
+  h+= '<button class="btn btn-primary" data-act="submit-flight" data-id="'+id+'">儲存</button>'+
+      '<button class="btn btn-ghost" data-act="close-sheet">取消</button>';
+  openSheet("編輯航班", h);
+}
+function submitFlight(id){
+  var f=state.flights.filter(function(x){return x.id===id;})[0];
+  ["dir","from","to","dep","arr","airline","no","seat","term","code"].forEach(function(k){ f[k]=val("f_"+k); });
+  save(); closeSheet(); renderTools(); toast("已更新航班");
+}
+function hotelForm(id){
+  var t=state.hotels.filter(function(x){return x.id===id;})[0]; var h="";
+  h+= field("飯店名稱", inp("f_name", t.name))+
+      field("入住日", inp("f_nights", t.nights))+
+      field("最近車站", inp("f_station", t.station))+
+      '<div class="frow">'+field("Check-in", inp("f_cin", t.cin))+field("Check-out", inp("f_cout", t.cout))+'</div>'+
+      field("訂房代號", inp("f_code", t.code))+
+      field("導航地點", inp("f_place", t.place, "Google 地圖搜尋字串"));
+  h+= '<button class="btn btn-primary" data-act="submit-hotel" data-id="'+id+'">儲存</button>'+
+      '<button class="btn btn-ghost" data-act="close-sheet">取消</button>';
+  openSheet("編輯住宿", h);
+}
+function submitHotel(id){
+  var t=state.hotels.filter(function(x){return x.id===id;})[0];
+  ["name","nights","station","cin","cout","code","place"].forEach(function(k){ t[k]=val("f_"+k); });
+  save(); closeSheet(); renderTools(); toast("已更新住宿");
+}
+function contactForm(id){
+  var c = id ? state.contacts.filter(function(x){return x.id===id;})[0] : {name:"",phone:"",note:""};
+  var h="";
+  h+= field("名稱", inp("f_name", c.name, "例 國泰世華 海外掛失"))+
+      field("電話", inp("f_phone", c.phone, "可直接點擊撥打", "tel"))+
+      field("備註", inp("f_note", c.note));
+  h+= '<button class="btn btn-primary" data-act="submit-contact" data-id="'+(id||"")+'">'+(id?"儲存":"新增")+'</button>';
+  if(id && !c.lock) h+='<button class="btn btn-danger" data-act="del-contact" data-id="'+id+'">刪除</button>';
+  h+= '<button class="btn btn-ghost" data-act="close-sheet">取消</button>';
+  openSheet(id?"編輯聯絡人":"新增聯絡人", h);
+}
+function submitContact(id){
+  var data={ name:val("f_name")||"聯絡人", phone:val("f_phone"), note:val("f_note") };
+  if(id){ var c=state.contacts.filter(function(x){return x.id===id;})[0]; data.lock=c.lock; Object.keys(data).forEach(function(k){c[k]=data[k];}); }
+  else { data.id=uid(); state.contacts.push(data); }
+  save(); closeSheet(); renderTools(); toast("已更新");
+}
+function packForm(id){
+  var p = id ? state.packing.filter(function(x){return x.id===id;})[0] : {txt:"",done:false};
+  var h= field("項目", inp("f_txt", p.txt, "例 轉接頭、常備藥"));
+  h+= '<button class="btn btn-primary" data-act="submit-pack" data-id="'+(id||"")+'">'+(id?"儲存":"新增")+'</button>';
+  if(id) h+='<button class="btn btn-danger" data-act="del-pack" data-id="'+id+'">刪除</button>';
+  h+= '<button class="btn btn-ghost" data-act="close-sheet">取消</button>';
+  openSheet(id?"編輯項目":"新增打包項目", h);
+}
+function submitPack(id){
+  var t=val("f_txt")||"項目";
+  if(id){ state.packing.filter(function(x){return x.id===id;})[0].txt=t; }
+  else { state.packing.push({id:uid(),txt:t,done:false}); }
+  save(); closeSheet(); renderTools(); toast("已更新");
+}
+
+/* ---- 設定 ---- */
+function settingsSheet(){
+  var h="";
+  h+= '<div class="note-block">所有編輯都會自動存在這支手機的瀏覽器。換手機或清除資料前，請先「匯出備份」。建議在 Safari 點分享 →「加入主畫面」，開啟起來就像 App。</div>';
+  h+= '<div class="frow" style="margin-top:14px">'+field("匯率 ¥1 = NT$", inp("f_rate", state.budget.rate, "0.21","number"))+
+       field("攜帶現金 ¥", inp("f_cash", state.budget.cash, "80000","number"))+'</div>';
+  h+= '<button class="btn btn-primary" data-act="submit-settings">儲存設定</button>';
+  h+= '<button class="btn btn-ghost" data-act="export">⬇️ 匯出備份（JSON）</button>';
+  h+= '<label class="btn btn-ghost" style="cursor:pointer">⬆️ 匯入備份<input id="importFile" type="file" accept="application/json,.json" style="display:none"></label>';
+  h+= '<button class="btn btn-danger" data-act="reset">♻️ 還原成預設行程（會清除編輯）</button>';
+  openSheet("設定", h);
+  var imp=$("importFile"); if(imp) imp.onchange=function(){ if(imp.files&&imp.files[0]) importJSON(imp.files[0]); };
+}
+function submitSettings(){
+  state.budget.rate=Number(val("f_rate"))||0.21;
+  state.budget.cash=Number(val("f_cash"))||80000;
+  save(); closeSheet(); render(); toast("已儲存");
+}
+function exportJSON(){
+  var blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download="tokyo-trip-2026-backup.json"; a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },1000); toast("已匯出備份");
+}
+function importJSON(file){
+  var r=new FileReader();
+  r.onload=function(){ try{ var d=JSON.parse(r.result); if(d&&d._v===1){ state=d; save(); closeSheet(); render(); toast("已匯入備份"); } else toast("檔案格式不符"); }catch(e){ toast("匯入失敗"); } };
+  r.readAsText(file);
+}
+function resetAll(){
+  if(confirm("確定還原成預設行程嗎？你所有的編輯、記帳、購物清單與照片都會被清除。")){
+    state=defaultData(); save(); closeSheet(); render(); toast("已還原預設");
+  }
+}
+
+/* =========================================================
+   分頁切換 + 統一渲染
+   ========================================================= */
+function switchTab(name){
+  state.ui.tab=name; save();
+  ["plan","shop","budget","tools"].forEach(function(t){ $("view-"+t).hidden = (t!==name); });
+  document.querySelectorAll(".tab").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-tab")===name); });
+  render();
+}
+function render(){
+  $("brandSub").textContent = state.trip.sub;
+  var t=state.ui.tab;
+  if(t==="plan") renderPlan();
+  else if(t==="shop") renderShop();
+  else if(t==="budget") renderBudget();
+  else if(t==="tools") renderTools();
+}
+
+/* =========================================================
+   事件委派
+   ========================================================= */
+document.addEventListener("click", function(ev){
+  var tabBtn = ev.target.closest(".tab");
+  if(tabBtn){ switchTab(tabBtn.getAttribute("data-tab")); return; }
+
+  var el = ev.target.closest("[data-act]");
+  if(!el) return;
+  var act = el.getAttribute("data-act");
+  var id = el.getAttribute("data-id");
+  var day = el.getAttribute("data-day");
+  var v = el.getAttribute("data-v");
+
+  switch(act){
+    case "close-sheet": closeSheet(); break;
+    case "settings": settingsSheet(); break;
+    /* plan filters */
+    case "set-day": state.ui.day=id; save(); renderPlan(); break;
+    case "set-person": state.ui.person=v; save(); renderPlan(); break;
+    case "set-cat": state.ui.cat=v; save(); renderPlan(); break;
+    /* item */
+    case "item-menu": itemMenu(day,id); break;
+    case "add-item": itemForm(day, null); break;
+    case "edit-item": itemForm(day,id); break;
+    case "submit-item": submitItem(day, id||null); break;
+    case "del-item": delItem(day,id); break;
+    case "tag-add": document.getElementById("tagRows").insertAdjacentHTML("beforeend", tagRow()); break;
+    case "tag-del": el.closest(".trow").remove(); break;
+    /* shop */
+    case "add-shop": shopForm(null); break;
+    case "edit-shop": shopForm(id); break;
+    case "submit-shop": submitShop(id||null); break;
+    case "del-shop": state.shopping=state.shopping.filter(function(x){return x.id!==id;}); save(); closeSheet(); renderShop(); toast("已刪除"); break;
+    case "shop-toggle": { var s=state.shopping.filter(function(x){return x.id===id;})[0]; s.bought=!s.bought; save(); renderShop(); } break;
+    case "shop-filter": state.shopFilter=v; save(); renderShop(); break;
+    case "clear-photo": $("f_photo").value=""; document.querySelector(".photo-pick .pv").innerHTML="📷"; break;
+    /* budget */
+    case "add-exp": expForm(null); break;
+    case "edit-exp": expForm(id); break;
+    case "submit-exp": submitExp(id||null); break;
+    case "del-exp": state.budget.expenses=state.budget.expenses.filter(function(x){return x.id!==id;}); save(); closeSheet(); renderBudget(); toast("已刪除"); break;
+    case "edit-targets": targetsForm(); break;
+    case "submit-targets": submitTargets(); break;
+    /* tools */
+    case "edit-flight": flightForm(id); break;
+    case "submit-flight": submitFlight(id); break;
+    case "edit-hotel": hotelForm(id); break;
+    case "submit-hotel": submitHotel(id); break;
+    case "add-contact": contactForm(null); break;
+    case "edit-contact": contactForm(id); break;
+    case "submit-contact": submitContact(id||null); break;
+    case "del-contact": state.contacts=state.contacts.filter(function(x){return x.id!==id;}); save(); closeSheet(); renderTools(); toast("已刪除"); break;
+    case "add-pack": packForm(null); break;
+    case "edit-pack": packForm(id); break;
+    case "submit-pack": submitPack(id||null); break;
+    case "del-pack": state.packing=state.packing.filter(function(x){return x.id!==id;}); save(); closeSheet(); renderTools(); toast("已刪除"); break;
+    case "pack-toggle": { var p=state.packing.filter(function(x){return x.id===id;})[0]; p.done=!p.done; save(); renderTools(); } break;
+    /* settings */
+    case "submit-settings": submitSettings(); break;
+    case "export": exportJSON(); break;
+    case "reset": resetAll(); break;
+  }
+});
+
+/* book-code inline 儲存（不重繪，保留焦點） */
+document.addEventListener("change", function(ev){
+  var el=ev.target;
+  if(el.getAttribute && el.getAttribute("data-act")==="book-code"){
+    var d=findDay(el.getAttribute("data-day")); var it=findItem(d, el.getAttribute("data-id"));
+    if(!it.book) it.book={need:true,code:""};
+    it.book.code=el.value.trim(); save(); toast("已儲存預約代號");
+  }
+});
+
+$("backdrop").addEventListener("click", closeSheet);
+
+/* =========================================================
+   啟動
+   ========================================================= */
+switchTab(state.ui.tab||"plan");
+</script>
+</body>
+</html>
