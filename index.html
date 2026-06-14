@@ -309,6 +309,11 @@ img{display:block;max-width:100%;}
 .muted{color:var(--ink-3);}
 .center{text-align:center;}
 .note-block{font-size:12px;color:var(--ink-3);line-height:1.7;background:var(--surface-2);border:1px dashed var(--line);border-radius:13px;padding:12px 14px;margin-top:6px;}
+.hdr-right{display:flex;align-items:center;gap:10px}
+.syncdot{font-size:11px;line-height:1;color:#8a8079;white-space:nowrap;display:inline-flex;align-items:center;gap:3px;padding:4px 8px;border-radius:999px;background:rgba(0,0,0,.045);transition:color .2s,background .2s;cursor:default}
+.syncdot.ok{color:#5E7E4C;background:rgba(94,126,76,.12)}
+.syncdot.work{color:#A8701B;background:rgba(168,112,27,.12)}
+.syncdot.off{color:#B5503C;background:rgba(181,80,60,.12)}
 </style>
 </head>
 <body>
@@ -320,7 +325,10 @@ img{display:block;max-width:100%;}
         <h1>東京 6天5夜</h1>
         <span class="sub" id="brandSub">媽媽 + 妹妹 + 我 ・ 2026/8/7–8/13</span>
       </div>
-      <button class="iconbtn" data-act="settings" aria-label="設定">⚙︎</button>
+      <div class="hdr-right">
+        <span id="syncDot" class="syncdot" title="雲端同步狀態">☁︎ 連線中…</span>
+        <button class="iconbtn" data-act="settings" aria-label="設定">⚙︎</button>
+      </div>
     </div>
   </header>
 
@@ -648,7 +656,7 @@ function loadState(){
   }catch(e){}
   return defaultData();
 }
-function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){ toast("儲存空間已滿，請刪除部分照片"); } }
+function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){ toast("儲存空間已滿，請刪除部分照片"); } scheduleCloudPush(); }
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
 function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
 
@@ -1440,9 +1448,131 @@ document.addEventListener("change", function(ev){
 $("backdrop").addEventListener("click", closeSheet);
 
 /* =========================================================
+   雲端即時同步（Firestore）— 與 module 橋接
+   ========================================================= */
+var SYNC_KEYS = ["trip","days","flights","hotels","contacts","packing","shopping","budget"];
+var lastSyncJSON = {};
+var cloudTimer = null, cloudReady = false;
+
+window.__cloudKeys = SYNC_KEYS;
+window.__cloudGet = function(name){ return state[name]; };
+
+function setSync(cls, txt){
+  var el = $("syncDot"); if(!el) return;
+  el.className = "syncdot" + (cls ? (" "+cls) : "");
+  el.textContent = txt;
+}
+
+function cloudPush(){
+  if(!window.Cloud) return;
+  var pending = 0, failed = false;
+  SYNC_KEYS.forEach(function(k){
+    var j = JSON.stringify(state[k]);
+    if(j === lastSyncJSON[k]) return;
+    lastSyncJSON[k] = j;
+    pending++;
+    setSync("work","☁︎ 同步中…");
+    window.Cloud.pushSlice(k, state[k]).then(function(){
+      pending--; if(pending<=0 && !failed) setSync("ok","☁︎ 已同步");
+    }).catch(function(){
+      failed = true; pending = Math.max(0,pending-1); setSync("off","⚠︎ 同步失敗");
+      toast("雲端同步失敗（可能照片過大），資料已存本機");
+    });
+  });
+}
+
+function scheduleCloudPush(){
+  if(!cloudReady) return;
+  clearTimeout(cloudTimer);
+  cloudTimer = setTimeout(cloudPush, 600);
+}
+
+/* 收到其他裝置的更新：套用但保留本機的檢視狀態（分頁/日期/篩選） */
+window.__cloudApply = function(name, val){
+  if(SYNC_KEYS.indexOf(name) < 0) return;
+  var j = JSON.stringify(val);
+  if(j === lastSyncJSON[name]) return;
+  lastSyncJSON[name] = j;
+  state[name] = val;
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
+  render();
+};
+
+window.__cloudStatus = function(s){
+  if(s === "ready"){ cloudReady = true; setSync("ok","☁︎ 已同步"); }
+  else if(s === "connecting"){ setSync("","☁︎ 連線中…"); }
+  else { cloudReady = false; setSync("off","⚠︎ 離線（僅存本機）"); }
+};
+
+/* 連線逾時 → 標示離線（仍可正常本機使用） */
+setTimeout(function(){ if(!cloudReady) setSync("off","⚠︎ 離線（僅存本機）"); }, 9000);
+
+/* =========================================================
    啟動
    ========================================================= */
 switchTab(state.ui.tab||"plan");
+</script>
+
+<script type="module">
+/* =========================================================
+   Firebase 即時同步（匿名登入 + Realtime Database，每個資料區塊一份 JSON）
+   ========================================================= */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import { getDatabase, ref, onValue, set, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCyILK4M_ZS2k7u6FbxFtb0HGX1JPrC_Yo",
+  authDomain: "tokyo-trip-af898.firebaseapp.com",
+  databaseURL: "https://tokyo-trip-af898-default-rtdb.firebaseio.com",
+  projectId: "tokyo-trip-af898",
+  storageBucket: "tokyo-trip-af898.firebasestorage.app",
+  messagingSenderId: "537308802811",
+  appId: "1:537308802811:web:fcfba882f51ea447b28a5e"
+};
+
+const ROOT = "tokyo";
+const CLIENT_ID = Math.random().toString(36).slice(2) + Date.now().toString(36);
+let started = false, readyShown = false;
+
+try {
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+  const auth = getAuth(app);
+  if (window.__cloudStatus) window.__cloudStatus("connecting");
+
+  function pushSlice(name, val){
+    return set(ref(db, ROOT + "/" + name), { data: JSON.stringify(val), w: CLIENT_ID, t: serverTimestamp() });
+  }
+  window.Cloud = { pushSlice };
+
+  onAuthStateChanged(auth, (user) => {
+    if (!user || started) return;
+    started = true;
+    (window.__cloudKeys || []).forEach((name) => {
+      onValue(ref(db, ROOT + "/" + name),
+        (snap) => {
+          if (!readyShown && window.__cloudStatus){ readyShown = true; window.__cloudStatus("ready"); }
+          if (!snap.exists()) {                                  // 雲端還沒有 → 用本機資料種子
+            const local = window.__cloudGet ? window.__cloudGet(name) : undefined;
+            if (local !== undefined && local !== null) pushSlice(name, local).catch(()=>{});
+            return;
+          }
+          const d = snap.val();
+          if (!d || d.w === CLIENT_ID) return;                   // 自己的寫入回音
+          if (typeof d.data === "string" && window.__cloudApply) {
+            try { window.__cloudApply(name, JSON.parse(d.data)); } catch(e){}
+          }
+        },
+        () => { if (window.__cloudStatus) window.__cloudStatus("error"); }
+      );
+    });
+  });
+
+  signInAnonymously(auth).catch(() => { if (window.__cloudStatus) window.__cloudStatus("error"); });
+} catch (e) {
+  if (window.__cloudStatus) window.__cloudStatus("error");
+}
 </script>
 </body>
 </html>
