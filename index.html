@@ -296,6 +296,8 @@ img{display:block;max-width:100%;}
 .photo-pick{display:flex;align-items:center;gap:12px;}
 .photo-pick .pv{width:72px;height:72px;border-radius:13px;border:1px solid var(--line);background:var(--line-2);display:grid;place-items:center;font-size:24px;color:var(--ink-3);overflow:hidden;flex:none;}
 .photo-pick .pv img{width:100%;height:100%;object-fit:cover;}
+.card-photo{margin:10px 0 4px;border-radius:12px;overflow:hidden;border:1px solid var(--line);}
+.card-photo img{display:block;width:100%;max-height:280px;object-fit:cover;}
 .btn{display:block;width:100%;padding:14px;border-radius:14px;font-size:15.5px;font-weight:700;text-align:center;transition:transform .12s;}
 .btn:active{transform:scale(.98);}
 .btn-primary{background:var(--accent);color:#fff;box-shadow:0 4px 14px rgba(181,80,60,.28);}
@@ -405,190 +407,149 @@ function defaultData(){ return {
  ui:{tab:"plan", day:"d1", person:"all", cat:"all"},
  trip:{ title:"東京 6天5夜", sub:"媽媽 + 妹妹 + 我 ・ 2026/8/7–8/13" },
  days:[
-  /* ===== DAY 1 ===== */
   {id:"d1", date:"2026-08-07", md:"8/7", wd:"五",
-   title:"抵達・原宿購物・Dior・Peach John",
-   wx:{area:"東京・原宿", lat:35.6702, lon:139.7027, hi:33, lo:26},
-   note:"<b>Day 1 預估</b>：交通 ¥3,070 + 餐飲 ¥2,000 ≈ <b>¥5,000～6,000/人</b>（未含購物）",
+   title:"抵達日｜我：ベロティカ生誕祭／媽妹：六本木",
+   wx:{area:"東京・六本木", lat:35.6628, lon:139.7314, hi:33, lo:26},
+   note:"<b>Day 1（我）</b>：交通 ¥2,940 + 演出票另計 + 餐飲 ¥1,500<br><b>Day 1（媽+妹）</b>：交通 ¥2,730 + 餐飲 ¥2,000",
    items:[
     {id:"d1a", t:"12:55", c:"move", w:"all", title:"抵達成田機場", place:"成田國際機場 第1航廈", d:"入境、領行李，準備前往市區。"},
-    {id:"d1b", t:"14:00", c:"move", w:"all", title:"機場 → 六本木", place:"六本木站", cost:2730,
-      d:"成田 Skyliner→上野（¥2,520・41分）→ 日比谷線→六本木（¥210・20分）。",
-      tags:[{k:"tip",t:"手機 Suica 直接刷"}]},
-    {id:"d1c", t:"15:30", c:"stay", w:"all", title:"六本木飯店 Check-in、放行李", place:"Comfort Inn Tokyo Roppongi", d:"放好行李後輕裝出發。"},
-    {id:"d1d", t:"16:15", c:"move", w:"all", title:"前往原宿", place:"明治神宮前站", cost:170, d:"日比谷線 六本木→明治神宮前（1站・¥170）。"},
-    {id:"d1e", t:"16:30", c:"shop", w:"all", title:"WEGO 1.3.5… 原宿店", place:"WEGO 原宿店", d:"個性可愛風平價服飾，原宿必逛。"},
-    {id:"d1f", t:"17:00", c:"shop", w:"all", title:"ラフォーレ原宿 LaForet", place:"ラフォーレ原宿", d:"營業到 21:00。B1F QOOZA 哥德系、2F kutir 日系甜美女裝、4F merry jenny 甜美少女風；館內有扭蛋機。",
-      tags:[{k:"buy",t:"扭蛋 ガチャ"}],
-      guide:"原宿地標時尚大樓，1978 年開幕，集結眾多日本原創設計品牌與次文化潮牌，是觀察東京少女流行的最佳櫥窗。"},
-    {id:"d1g", t:"18:00", c:"shop", w:"all", title:"Dior 表參道店", place:"Dior 表参道", d:"LaForet 走路 5 分。旗艦店，彩妝／包款／服飾齊全；神宮前交差口「ハラカド」也有 Dior 分店。"},
-    {id:"d1h", t:"18:30", c:"shop", w:"all", title:"Peach John 表參道店", place:"PEACH JOHN 表参道店", d:"日本甜美內衣品牌，三人一起挑。表參道店是 PJ 在東京的主力店，貨色最齊。"},
-    {id:"d1i", t:"19:00", c:"move", w:"all", title:"回六本木", place:"六本木站", cost:170, d:"明治神宮前→六本木（1站・¥170）。"},
-    {id:"d1j", t:"20:00", c:"eat", w:"all", title:"晚餐：麻布十番商店街居酒屋", place:"麻布十番商店街", cost:1500, d:"約 ¥1,500/人，商店街居酒屋；飯後散步逛街。",
-      tags:[{k:"eat",t:"浪花家總本店 鯛魚燒 ¥200"},{k:"cash",t:"老店多收現金"}],
-      guide:"「浪花家總本店」創業於 1909 年，是東京鯛魚燒的元祖名店之一，也是童謠『およげ！たいやきくん』的原型。外皮薄脆、紅豆飽滿，現烤現吃最香。"},
-    {id:"d1k", t:"21:30", c:"stay", w:"all", title:"回飯店休息", place:"Comfort Inn Tokyo Roppongi"}
+    {id:"d1b", t:"14:00", c:"move", w:"all", title:"機場 → 六本木", place:"六本木站", cost:2730, d:"Skyliner 成田→上野（¥2,520・41分）→ 日比谷線 上野→六本木（¥210・20分）。", tags:[{k:"tip", t:"手機 Suica 直接刷"}]},
+    {id:"d1c", t:"15:15", c:"stay", w:"all", title:"六本木飯店 Check-in、放行李", place:"Comfort Inn Tokyo Roppongi", d:"Check-in 15:00。放好行李後輕裝出發。"},
+    {id:"d1d", t:"15:45", c:"exp", w:"all", title:"三人分開行動！", d:"我 → 渋谷看生誕祭；媽媽+妹妹 → 六本木周邊散步。晚上各自回六本木飯店。", tags:[{k:"tip", t:"晚上回同一間飯店"}]},
+    {id:"d1e", t:"15:45", c:"move", w:"me", title:"出發前往渋谷", place:"渋谷站", cost:210, d:"日比谷線 六本木→恵比壽（3分）→ JR山手線 恵比壽→渋谷（2分），共約 15 分・¥210。", tags:[{k:"tip", t:"時間緊！延誤可直接從機場去渋谷、行李寄置物櫃"}]},
+    {id:"d1f", t:"16:00", c:"oshi", w:"me", title:"ベロティカ 甘狼ろあ生誕祭『ろあちゃん監禁ちゅー♡』", place:"WOMB 渋谷", d:"渋谷區宇田川町16-7，渋谷站徒步約 8 分。16:00 販売開始、16:30～17:40 前特典会、17:40～18:00 休息補給。", tags:[{k:"book", t:"生誕祭チケット 必備"}], book:{need:true, code:""}, guide:"WOMB 是渋谷知名 live house／clubbing 場地，共四層，也常舉辦地下偶像的生誕祭與特典会。前特典会為與成員互動的環節，記得先確認整理番號與物販規則。"},
+    {id:"d1g", t:"18:00", c:"oshi", w:"me", title:"開場 → 開演 → 本編", place:"WOMB 渋谷", d:"18:00 開場、18:30 開演，約 21:00 結束。"},
+    {id:"d1h", t:"21:00", c:"move", w:"me", title:"回六本木飯店", place:"六本木站", cost:210, d:"JR 渋谷→恵比壽 → 日比谷線 恵比壽→六本木（約 15 分・¥210）。"},
+    {id:"d1i", t:"16:00", c:"see", w:"mom_sis", title:"六本木Hills・毛利庭園", place:"六本木ヒルズ", d:"免費。毛利庭園日式小綠洲、TV朝日本社、哆啦A夢像拍照。", guide:"六本木之丘（六本木ヒルズ）是複合都市地標，森大樓、展望台與美術館齊聚；館區的哆啦A夢群像與大蜘蛛雕塑「Maman」是人氣拍照點。"},
+    {id:"d1j", t:"17:30", c:"see", w:"mom_sis", title:"東京中城 Tokyo Midtown", place:"東京ミッドタウン", d:"庭園散步、逛街，剛下飛機輕鬆走走。"},
+    {id:"d1k", t:"18:30", c:"eat", w:"mom_sis", title:"晚餐：麻布十番商店街居酒屋", place:"麻布十番商店街", cost:1800, d:"約 ¥1,800/人，商店街居酒屋；飯後散步。", tags:[{k:"eat", t:"浪花家總本店 鯛魚燒 ¥200"}], guide:"「浪花家總本店」創業於 1909 年，是東京鯛魚燒的元祖名店之一，外皮薄脆、紅豆飽滿，現烤最香。"},
+    {id:"d1l", t:"20:00", c:"stay", w:"mom_sis", title:"回飯店休息", place:"Comfort Inn Tokyo Roppongi"}
    ]},
-  /* ===== DAY 2 ===== */
   {id:"d2", date:"2026-08-08", md:"8/8", wd:"六",
-   title:"分頭行動：我自由日／媽媽+妹妹 上野一日遊",
-   wx:{area:"東京・上野", lat:35.7138, lon:139.7770, hi:33, lo:26},
-   note:"<b>媽+妹 Day 2</b>：交通 ¥420 + 動物園 ¥600 + 餐飲 ¥3,500 ≈ <b>¥4,500～5,500/人</b>（依博物館選擇）<br><b>我 Day 2</b>：自由行動，費用另計。",
+   title:"我：自由日／媽妹：自由之丘＋二子玉川",
+   wx:{area:"東京・自由が丘", lat:35.6076, lon:139.6689, hi:33, lo:26},
+   note:"<b>媽+妹 Day 2</b>：交通 ¥870 + 餐飲 ¥4,000 ≈ <b>¥5,000～6,000/人</b>（未含購物）<br><b>我 Day 2</b>：自由行動，費用另計。",
    items:[
-    {id:"d2x", t:"整天", c:"exp", w:"me", title:"自由行動（朋友彈性日）", d:"保留彈性，依與朋友約會狀況而定；晚上回六本木飯店即可。",
-      tags:[{k:"tip",t:"彈性安排"}]},
-    {id:"d2a", t:"9:00", c:"move", w:"mom_sis", title:"出發前往上野", place:"上野站", cost:210, d:"日比谷線 六本木→上野（20分・¥210）。"},
-    {id:"d2b", t:"9:30", c:"see", w:"mom_sis", title:"上野動物園", place:"上野動物園", cost:600, d:"¥600/人。熊貓、大象、北極熊，慢慢逛不趕。",
-      tags:[{k:"see",t:"大熊貓"}],
-      guide:"日本最古老的動物園（1882 年開園），最大看點是大熊貓。佔地廣、有東園西園，夏天建議早入園避開人潮與暑氣。"},
-    {id:"d2c", t:"12:00", c:"eat", w:"mom_sis", title:"午餐：阿美橫町海鮮丼／上野老店", place:"阿美橫丁", cost:1500},
-    {id:"d2d", t:"13:30", c:"see", w:"mom_sis", title:"上野公園散步", place:"上野恩賜公園", d:"不忍池蓮花、辯天堂；可選進東京國立博物館、國立西洋美術館或上野東照宮。",
-      tags:[{k:"tip",t:"國立博物館 ¥1,000 可選"}],
-      guide:"上野恩賜公園是東京的文化心臟，集結多座國立美術館與博物館。8 月不忍池蓮花盛開，清晨最美。"},
-    {id:"d2e", t:"15:30", c:"eat", w:"mom_sis", title:"咖啡廳休息", place:"PARK SIDE CAFE 上野恩賜公園", d:"公園周邊 Starbucks 公園店 或 PARK SIDE CAFE 歇腳。"},
-    {id:"d2f", t:"16:30", c:"shop", w:"mom_sis", title:"阿美橫町逛街", place:"阿美橫丁", d:"藥妝、零食、雜貨一條街。",
-      tags:[{k:"buy",t:"二木の菓子 零食批發價"}],
-      guide:"アメ横（阿美橫町）由戰後黑市發展而來，從 JR 上野到御徒町高架橋下，叫賣聲熱鬧。「二木の菓子」零食以批發價聞名，是補貨伴手禮的好地方。"},
-    {id:"d2g", t:"18:00", c:"eat", w:"mom_sis", title:"晚餐：みなとや／肉之大山", place:"肉の大山 上野", cost:2000, d:"阿美橫町「みなとや」海鮮 或「肉之大山」炸物。"},
-    {id:"d2h", t:"19:30", c:"move", w:"mom_sis", title:"回六本木飯店", place:"六本木站", cost:210, d:"日比谷線 上野→六本木（20分・¥210）。"}
+    {id:"d2x", t:"整天", c:"exp", w:"me", title:"自由行動（朋友彈性日）", d:"保留彈性，依與朋友約會狀況而定；晚上回六本木飯店即可。", tags:[{k:"tip", t:"彈性安排"}]},
+    {id:"d2y", t:"11:00", c:"shop", w:"me", title:"（有空檔時）原宿購物", place:"ラフォーレ原宿", d:"若有空檔建議把原宿購物排這天：WEGO 1.3.5… 原宿店、ラフォーレ原宿（11:00–21:00，B1F QOOZA／2F kutir／4F merry jenny）、Dior 表參道店、Peach John 表參道店。交通：日比谷線 六本木→明治神宮前（1 站・¥170）。", tags:[{k:"buy", t:"原宿服飾"}]},
+    {id:"d2a", t:"9:30", c:"move", w:"mom_sis", title:"出發前往自由之丘", place:"自由が丘站", cost:310, d:"日比谷線 六本木→中目黑（直通 12 分）→ 東急東橫線 中目黑→自由之丘（急行 7 分），共約 25 分・¥310。"},
+    {id:"d2b", t:"10:00", c:"see", w:"mom_sis", title:"自由が丘 de aone", place:"自由が丘 de aone", d:"自由之丘新複合設施，逛逛拍拍。"},
+    {id:"d2c", t:"11:00", c:"shop", w:"mom_sis", title:"TODAY'S SPECIAL 自由之丘店", place:"TODAY'S SPECIAL 自由が丘", d:"生活雜貨、園藝、食品，2 樓有咖啡廳。", tags:[{k:"buy", t:"生活雜貨"}]},
+    {id:"d2d", t:"11:45", c:"shop", w:"mom_sis", title:"Marche de Bleuet plus", place:"Marche de Bleuet plus 自由が丘", d:"法式風雜貨店，選物精緻。"},
+    {id:"d2e", t:"12:15", c:"eat", w:"mom_sis", title:"午餐：自由之丘周邊", place:"自由が丘", cost:1500},
+    {id:"d2f", t:"13:30", c:"eat", w:"mom_sis", title:"MILK LAND HOKKAIDO 北海道牛奶霜淇淋", place:"MILK LAND HOKKAIDO 自由が丘", cost:500, tags:[{k:"eat", t:"北海道霜淇淋"}]},
+    {id:"d2g", t:"14:00", c:"see", w:"mom_sis", title:"自由之丘光街（ひかり街）", place:"自由が丘 ひかり街", d:"昭和復古商店街，散步拍照。"},
+    {id:"d2h", t:"15:00", c:"move", w:"mom_sis", title:"前往二子玉川", place:"二子玉川站", cost:170, d:"東急大井町線 自由之丘→二子玉川（8 分・¥170）。"},
+    {id:"d2i", t:"15:20", c:"see", w:"mom_sis", title:"二子玉川公園・歸真園", place:"二子玉川公園", d:"免費。歸真園日本庭園、多摩川綠地、河景散步。", guide:"二子玉川公園是多摩川畔的開闊綠地，園內「帰真園」為正統日本庭園，可眺望多摩川與富士山方向，傍晚河景很療癒。"},
+    {id:"d2j", t:"17:00", c:"shop", w:"mom_sis", title:"二子玉川Rise 逛街", place:"二子玉川ライズ", d:"大型商場，服飾、雜貨、書店。"},
+    {id:"d2k", t:"18:00", c:"eat", w:"mom_sis", title:"晚餐：二子玉川Rise", place:"二子玉川ライズ", cost:2000},
+    {id:"d2l", t:"19:30", c:"move", w:"mom_sis", title:"回六本木飯店", place:"六本木站", cost:390, d:"田園都市線 二子玉川→渋谷 → JR 渋谷→恵比壽 → 日比谷線→六本木（約 35 分・¥390）。"}
    ]},
-  /* ===== DAY 3 ===== */
   {id:"d3", date:"2026-08-09", md:"8/9", wd:"日",
-   title:"勝本拉麵・姊妹和服・拍拍貼・藏前散步",
+   title:"三人浴衣寫真｜我：The Page vol.11／媽妹：淺草自由",
    wx:{area:"東京・淺草", lat:35.7148, lon:139.7967, hi:33, lo:26},
-   note:"<b>Day 3（我+妹）</b>：交通 ¥860 + 勝本 ¥1,200 + 和服 ¥4,000～6,000 + 拍貼 ¥500 + 寫真另計 + 餐飲 ¥2,700 ≈ <b>¥9,000～11,500/人</b><br><b>Day 3（媽媽）</b>：交通 ¥860 + 勝本 ¥1,200 + 餐飲 ¥2,700 ≈ <b>¥4,800</b>",
+   note:"<b>Day 3（三人）</b>：浴衣＋化妝＋編髮 約 ¥8,000～12,000/人（三人份）+ 攝影師費用另計。<br><b>我</b>：另加 The Page 票 + drink 代 ¥600 + 交通餐飲。",
    items:[
-    {id:"d3a", t:"10:30", c:"move", w:"all", title:"出發前往水道橋", place:"水道橋站", cost:390, d:"大江戶線 六本木→新宿 → JR中央・總武線→水道橋（20分・¥390）。"},
-    {id:"d3b", t:"11:00", c:"eat", w:"all", title:"中華そば 勝本 水道橋本店", place:"中華そば 勝本 水道橋", cost:1100,
-      d:"JR 水道橋站西口徒步 1 分。週日 11:00～18:00，建議開店前到排隊。¥930～1,200。",
-      tags:[{k:"eat",t:"米其林必比登"},{k:"menu",t:"煮干醬油拉麵"},{k:"cash",t:"券賣機現金"}],
-      guide:"米其林必比登推薦的煮干（小魚乾）醬油拉麵名店，湯頭以小魚乾熬出深邃鮮味、不死鹹，配低溫叉燒。人氣極高，現金券賣機點餐。"},
-    {id:"d3c", t:"12:00", c:"move", w:"all", title:"前往淺草", place:"淺草寺", cost:220, d:"JR 水道橋→秋葉原 → 總武線轉淺草橋 → 徒步到淺草（20分・¥220）。"},
-    {id:"d3d", t:"12:30", c:"exp", w:"me_sis", title:"淺草和服換裝", place:"淺草 和服レンタル", cost:5000,
-      d:"我 + 妹妹換和服，媽媽等候／拍照。約 ¥4,000～6,000/人（含髮型、配件）。",
-      tags:[{k:"book",t:"建議提前網路預約 ×2 人份"}], book:{need:true, code:""},
-      guide:"淺草是東京和服體驗的一級戰區，店家多、款式新。建議線上預約並選含髮型的方案；夏天可挑透氣浴衣式和服較涼爽。"},
-    {id:"d3e", t:"13:15", c:"see", w:"me_sis", title:"淺草周邊拍寫真", place:"淺草寺 仲見世通", d:"仲見世通、隅田川河畔、周邊巷弄取景。拍寫真費用另計（依方案）。",
-      tags:[{k:"tip",t:"拍寫真另計"}],
-      guide:"淺草寺雷門大紅燈籠與仲見世通是經典背景；清晨或傍晚人較少、光線柔。穿和服走巷弄更有味道。"},
-    {id:"d3f", t:"14:00", c:"exp", w:"me_sis", title:"拍拍貼 プリクラ", place:"淺草 ゲームセンター", cost:500, d:"穿和服拍超可愛！遊戲中心最新機種，一組 ¥400～500。"},
-    {id:"d3g", t:"14:30", c:"move", w:"all", title:"前往藏前", place:"藏前站", d:"都營淺草線 淺草→藏前（10分）或徒步 20 分。"},
-    {id:"d3h", t:"14:30", c:"shop", w:"all", title:"藏前文青散步", place:"藏前 カキモリ", d:"文青咖啡與手作雜貨，適合穿和服散步：Dandelion Chocolate（¥800）、カキモリ 自製筆記本（¥3,000 起）、SyuRo、from afar。",
-      tags:[{k:"eat",t:"Dandelion Chocolate"},{k:"buy",t:"カキモリ 客製筆記本"}],
-      guide:"藏前被稱為「東京的布魯克林」，舊問屋街轉型成文青聚落。カキモリ 可自選封面、內頁、環圈組裝專屬筆記本，是極具紀念性的伴手禮。"},
-    {id:"d3i", t:"15:30", c:"see", w:"all", title:"隅田川河畔散步", place:"隅田川 藏前", d:"隅田川 + 晴空塔遠景，姊妹和服拍照超美。"},
-    {id:"d3j", t:"16:45", c:"exp", w:"me_sis", title:"回淺草歸還和服", place:"淺草 和服レンタル", d:"17:15 歸還完成。"},
-    {id:"d3k", t:"17:30", c:"eat", w:"all", title:"晚餐：淺草／藏前周邊", place:"淺草今半 國際通本店", cost:1500, d:"藏前「結わえる」糙米定食 ／ 淺草「淺草今半」壽喜燒 或 老店蕎麥麵。",
-      tags:[{k:"eat",t:"淺草今半 壽喜燒"}]},
-    {id:"d3l", t:"19:00", c:"move", w:"all", title:"回六本木飯店", place:"六本木站", cost:250, d:"淺草→六本木（銀座線轉日比谷線，25分・¥250）。"}
+    {id:"d3a", t:"9:15", c:"move", w:"all", title:"出發前往和服工作室", place:"Meromero Kimono Studio", d:"⚠ Studio 地點請依預約確認，以下時間以「淺草・藏前」一帶估算，如地點不同請調整。"},
+    {id:"d3b", t:"10:00", c:"exp", w:"all", title:"Meromero Kimono Studio 報到", place:"Meromero Kimono Studio", cost:10000, d:"三人化妝 + 編髮 + 換浴衣，預計約 1.5 小時。方案約 ¥8,000～12,000/人。", tags:[{k:"book", t:"浴衣寫真 ×3 已預約"}], book:{need:true, code:""}, guide:"專業和服／浴衣寫真工作室，含化妝、編髮與換裝。夏天建議選透氣浴衣款較涼爽；貴重物品可寄放，拍攝前先確認可攜帶的自備配件。"},
+    {id:"d3c", t:"11:30", c:"exp", w:"all", title:"攝影師拍寫真（已預約 1 小時）", place:"Meromero Kimono Studio", d:"三人一起拍，穿浴衣超有夏日感。攝影師費用另計。", tags:[{k:"tip", t:"攝影師費用另計"}]},
+    {id:"d3d", t:"12:30", c:"eat", w:"all", title:"午餐：studio 周邊（穿浴衣）", place:"藏前", cost:1500},
+    {id:"d3e", t:"13:30", c:"see", w:"all", title:"藏前文青區散步（穿浴衣拍照）", place:"藏前 カキモリ", d:"Dandelion Chocolate 手工巧克力咖啡（¥800）、SyuRo、from afar 文青雜貨。", tags:[{k:"eat", t:"Dandelion Chocolate"}], guide:"藏前被稱為「東京的布魯克林」，舊問屋街轉型成文青聚落。穿浴衣走巷弄拍照特別有味道。"},
+    {id:"d3f", t:"14:45", c:"see", w:"all", title:"隅田川河畔散步", place:"隅田川 藏前", d:"隅田川 + 晴空塔遠景，浴衣拍照超美。"},
+    {id:"d3g", t:"15:45", c:"exp", w:"all", title:"回 studio 歸還浴衣、換回便服", place:"Meromero Kimono Studio", d:"16:30 歸還完成。"},
+    {id:"d3h", t:"16:30", c:"exp", w:"all", title:"三人分開行動！", d:"我 → 新宿看 The Page；媽媽+妹妹 → 淺草周邊自由活動。"},
+    {id:"d3i", t:"16:45", c:"move", w:"me", title:"出發前往新宿", place:"HOLIDAY SHINJUKU", cost:350, d:"都營淺草線／銀座線 → 新宿方向，約 35 分・¥350。"},
+    {id:"d3j", t:"17:30", c:"eat", w:"me", title:"新宿快速晚餐", place:"新宿站", cost:1200},
+    {id:"d3k", t:"18:20", c:"oshi", w:"me", title:"The Page vol.11 @ HOLIDAY SHINJUKU", place:"HOLIDAY SHINJUKU", cost:600, d:"新宿區歌舞伎町2-24-3 興和大樓 B2F。JR新宿東口徒步 8 分／西武新宿徒步 5 分／東新宿 A1 徒步 6 分。18:20 OPEN、18:50 START，約 21:00 結束。另需 drink 代 ¥600。", tags:[{k:"book", t:"The Page vol.11 票"}], book:{need:true, code:""}, guide:"HOLIDAY SHINJUKU 是歌舞伎町的地下 live house，常辦女子偶像 live。入場多採整理番號制，飲料代（1D）於入場時另付。"},
+    {id:"d3l", t:"21:00", c:"move", w:"me", title:"回六本木飯店", place:"六本木站", cost:220, d:"都營大江戶線 東新宿→六本木（12 分・¥220）。"},
+    {id:"d3m", t:"16:30", c:"see", w:"mom_sis", title:"淺草／藏前周邊散步", place:"淺草寺", d:"隅田川夜景、商店街逛街。"},
+    {id:"d3n", t:"17:30", c:"eat", w:"mom_sis", title:"晚餐：藏前「結わえる」糙米定食 或 淺草老店", place:"結わえる 藏前", cost:1800, tags:[{k:"eat", t:"結わえる 糙米定食"}]},
+    {id:"d3o", t:"19:30", c:"move", w:"mom_sis", title:"回六本木飯店", place:"六本木站", cost:250, d:"淺草→六本木（銀座線轉日比谷線，25 分・¥250）。"}
    ]},
-  /* ===== DAY 4 ===== */
   {id:"d4", date:"2026-08-10", md:"8/10", wd:"一",
-   title:"換飯店 + 分頭行動日",
+   title:"換飯店｜我：NEO KASSEN＋編髮／媽妹：哈利波特影城",
    wx:{area:"東京・池袋", lat:35.7295, lon:139.7109, hi:33, lo:26},
-   note:"<b>媽+妹 Day 4</b>：交通 ¥630 + 天鵝船 ¥350 + 餐飲 ¥3,700 ≈ <b>¥5,000/人</b><br><b>我 Day 4</b>：交通 ¥540 + 票 ¥4,500～7,000 + 餐飲 ¥2,000 ≈ <b>¥7,000～9,500</b>",
+   note:"<b>媽+妹 Day 4</b>：交通 ¥520 + 哈利波特 ¥6,500 + 庭の湯 ¥2,300 + 餐飲 ¥4,000 ≈ <b>¥13,500/人</b><br><b>我 Day 4</b>：交通 ¥780 + 演出票 ¥4,500～7,000 + 編髮 ¥2,500 + 餐飲 ¥2,500 ≈ <b>¥10,000～13,000</b>",
    items:[
-    {id:"d4a", t:"8:30", c:"move", w:"all", title:"六本木退房，行李前往大塚", place:"OMO5 東京大塚 by 星野集團", cost:340, d:"日比谷線 六本木→恵比壽 → JR山手線→大塚（25分・¥340）。",
-      tags:[{k:"tip",t:"Comfort Inn 退房 10:00"}]},
-    {id:"d4b", t:"9:00", c:"stay", w:"all", title:"OMO5 大塚 寄放行李", place:"OMO5 東京大塚 by 星野集團", d:"Check-in 15:00，可先寄放行李再出發。"},
-    {id:"d4c", t:"9:30", c:"move", w:"me", title:"前往渋谷", place:"渋谷站", cost:200, d:"JR山手線 大塚→渋谷（18分・¥200）。"},
-    {id:"d4d", t:"9:30", c:"oshi", w:"me", title:"NEO KASSEN 2026 領手環", place:"Spotify O-EAST 渋谷", d:"NEO JAPONISM 主辦・渋谷多會場 circuit 型女子偶像音樂祭。"},
-    {id:"d4e", t:"11:00", c:"oshi", w:"me", title:"開演・各會場跑場", place:"clubasia 渋谷", cost:4500,
-      d:"會場：Spotify O-EAST／O-WEST／O-nest／duo／WOMB／clubasia 等。一般票約 ¥4,000～6,500（+1D ¥600）。約 20:00 結束。",
-      tags:[{k:"book",t:"NEO KASSEN 票（楽天チケット／官網）"}], book:{need:true, code:""},
-      guide:"circuit（循環）型音樂祭：一張票可在渋谷數間 live house 間自由跑場看演出。建議先排好想看的團與場次動線，注意各會場入場整理番號。"},
-    {id:"d4f", t:"20:00", c:"move", w:"me", title:"活動結束，回 OMO5 大塚", place:"OMO5 東京大塚 by 星野集團"},
-    {id:"d4g", t:"10:00", c:"move", w:"mom_sis", title:"前往吉祥寺", place:"吉祥寺站", cost:400, d:"JR山手線 大塚→新宿 → JR中央線→吉祥寺（30分・¥400），直達不換車。"},
-    {id:"d4h", t:"10:30", c:"see", w:"mom_sis", title:"井之頭恩賜公園", place:"井之頭恩賜公園", cost:350, d:"天鵝彩船約 30 分（¥700/船，2 人分攤）。",
-      tags:[{k:"see",t:"天鵝船"}],
-      guide:"吉祥寺人氣綠地，池上天鵝船是招牌；三鷹之森吉卜力美術館亦在園區一隅（需預約）。樹蔭多，夏天散步舒服。"},
-    {id:"d4i", t:"11:30", c:"eat", w:"mom_sis", title:"午餐：吉祥寺「いせや」炸肉餅", place:"いせや 公園店 吉祥寺", cost:1200,
-      tags:[{k:"eat",t:"いせや 炸肉餅 メンチカツ"}]},
-    {id:"d4j", t:"12:30", c:"move", w:"mom_sis", title:"搭 JR 到池袋", place:"池袋站", cost:230, d:"JR中央線 吉祥寺→池袋（20分・¥230）。"},
-    {id:"d4k", t:"13:00", c:"shop", w:"mom_sis", title:"池袋購物", place:"Pokemon Center MEGA TOKYO 池袋", d:"Pokémon Center MEGA Tokyo、Bic Camera 池袋本店、乙女路（Animate）、Q plaza、東武百貨；商場有大型扭蛋牆。",
-      tags:[{k:"buy",t:"Pokémon 周邊"},{k:"buy",t:"乙女路 動漫周邊"}],
-      guide:"池袋是動漫與女性向（乙女）文化重鎮。乙女路（Otome Road）聚集 Animate 與二手同人店；Bic Camera 可比價家電並退稅。"},
-    {id:"d4l", t:"17:30", c:"eat", w:"mom_sis", title:"晚餐：池袋「無敵家」", place:"無敵家 池袋", cost:2500, d:"約 ¥2,500/人。",
-      tags:[{k:"eat",t:"無敵家"}],
-      guide:"※「無敵家」是池袋知名豚骨拉麵名店（常需排隊），濃厚系代表。原行程註記為燒肉，出發前建議再確認店家與品項。"},
-    {id:"d4m", t:"18:30", c:"move", w:"mom_sis", title:"回 OMO5 大塚", place:"OMO5 東京大塚 by 星野集團", d:"JR 池袋→大塚，1 站 3 分！"}
+    {id:"d4a", t:"9:00", c:"eat", w:"all", title:"飯店附近吃早餐", place:"六本木"},
+    {id:"d4b", t:"9:45", c:"move", w:"all", title:"六本木退房，行李 → 大塚", place:"OMO5 東京大塚 by 星野集團", cost:340, d:"日比谷線 六本木→恵比壽 → JR山手線→大塚（約 25 分・¥340）。", tags:[{k:"tip", t:"Comfort Inn 退房 10:00"}]},
+    {id:"d4c", t:"10:30", c:"stay", w:"all", title:"OMO5 大塚 寄放行李", place:"OMO5 東京大塚 by 星野集團", d:"Check-in 15:00，可先寄放行李再出發。"},
+    {id:"d4d", t:"10:45", c:"exp", w:"all", title:"三人分開行動！", d:"我 → 渋谷 NEO KASSEN + 編髮 + 原宿；媽媽+妹妹 → 哈利波特影城。"},
+    {id:"d4e", t:"11:00", c:"move", w:"me", title:"前往渋谷", place:"渋谷站", cost:210, d:"JR山手線 大塚→渋谷（18 分・¥210）。"},
+    {id:"d4f", t:"11:20", c:"oshi", w:"me", title:"NEO KASSEN 2026 領手環・跑場", place:"Spotify O-EAST 渋谷", cost:5000, d:"渋谷多會場 circuit 型女子偶像音樂祭。會場：Spotify O-EAST／O-WEST／O-nest／duo／WOMB／clubasia。一般票約 ¥4,000～6,500（+1D ¥600）。", tags:[{k:"book", t:"NEO KASSEN 票（楽天チケット／官網）"}], book:{need:true, code:""}, guide:"circuit（循環）型音樂祭：一張票可在渋谷數間 live house 間自由跑場看演出。建議先排好想看的團與場次動線，注意各會場入場整理番號。"},
+    {id:"d4g", t:"11:40", c:"move", w:"me", title:"前往新宿三丁目（編髮）", place:"groove groove feerie", cost:180, d:"東京Metro副都心線 渋谷→新宿三丁目（6 分・¥180）。"},
+    {id:"d4h", t:"12:00", c:"exp", w:"me", title:"groove groove feerie 編髮（已預約）", place:"groove groove feerie", cost:2650, d:"新宿區新宿3-17-22 4F，新宿三丁目站 B5 出口徒步 30 秒。約 20 分・¥2,300～3,000，12:30 完成。", tags:[{k:"book", t:"編髮 12:00 已預約"}], book:{need:true, code:""}},
+    {id:"d4i", t:"12:35", c:"move", w:"me", title:"順路去原宿", place:"明治神宮前站", cost:180, d:"副都心線 新宿三丁目→明治神宮前（3 分・¥180）。明治神宮前就在渋谷↔新宿三丁目中間，超順路。"},
+    {id:"d4j", t:"12:45", c:"eat", w:"me", title:"原宿午餐", place:"原宿", cost:1400, d:"表參道／原宿餐廳選擇多，時間彈性。"},
+    {id:"d4k", t:"13:15", c:"shop", w:"me", title:"原宿購物", place:"ラフォーレ原宿", d:"ラフォーレ原宿（11:00–21:00，B1F QOOZA／2F kutir／4F merry jenny）、WEGO 1.3.5… 原宿店、Dior 表參道店、Peach John 表參道店（走路 5 分）。時間不夠可留到 8/8 補完。", tags:[{k:"buy", t:"原宿服飾"}]},
+    {id:"d4l", t:"14:15", c:"move", w:"me", title:"回渋谷繼續看演出", place:"渋谷站", cost:180, d:"副都心線 明治神宮前→渋谷（2 分・¥180）。演出時間表公布後可再微調。"},
+    {id:"d4m", t:"18:00", c:"shop", w:"me", title:"SHIBUYA109・MAGNET（演出空檔）", place:"SHIBUYA109", d:"渋谷站徒步 3 分，營業至 21:00。B1F バンダイナムコ Cross Store MAGNET by SHIBUYA109（たまごっちのおみせ 也有分店）。", tags:[{k:"buy", t:"たまごっち／扭蛋"}]},
+    {id:"d4n", t:"20:00", c:"move", w:"me", title:"演出結束，回 OMO5 大塚", place:"OMO5 東京大塚 by 星野集團", cost:210, d:"JR山手線 渋谷→大塚（18 分・¥210）。"},
+    {id:"d4o", t:"10:45", c:"move", w:"mom_sis", title:"出發前往豐島園", place:"としまえん", cost:260, d:"JR 大塚→池袋（1 站 3 分）→ 西武池袋線→練馬 → 西武豐島線→豐島園（共約 25 分・¥260）。"},
+    {id:"d4p", t:"11:30", c:"see", w:"mom_sis", title:"華納兄弟哈利波特影城 東京", place:"ワーナー ブラザース スタジオツアー東京", cost:6500, d:"豐島園站徒步 2 分。門票約 ¥6,500/人，參觀約 4 小時。⚠ 必須提前指定時段購票，現場不售票！", tags:[{k:"book", t:"哈利波特 指定時段票 必買"}], book:{need:true, code:""}, guide:"「哈利波特影城 東京（Making of Harry Potter）」蓋在舊豐島園原址，是亞洲首座，可走進斜角巷、大廳與禁忌森林等實景場景。務必事先於官網指定入場時段購票。"},
+    {id:"d4q", t:"15:30", c:"see", w:"mom_sis", title:"練馬城址公園", place:"練馬城址公園", d:"どんぶり坂（伝・練馬城堀遺構），散步拍照。"},
+    {id:"d4r", t:"16:15", c:"see", w:"mom_sis", title:"練馬區立 向山庭園", place:"向山庭園", d:"日式庭園，豐島園站徒步 5 分。"},
+    {id:"d4s", t:"17:00", c:"eat", w:"mom_sis", title:"中町氷菓店 練馬豐島園", place:"中町氷菓店 練馬豊島園", d:"刨冰消暑。", tags:[{k:"eat", t:"刨冰"}]},
+    {id:"d4t", t:"17:45", c:"exp", w:"mom_sis", title:"としまえん 庭の湯（溫泉SPA）", place:"としまえん 庭の湯", cost:2300, d:"天然溫泉 SPA，豐島園站徒步 2 分。入館費約 ¥2,300～。⚠ 中學生以上限定、有刺青不可入場。", tags:[{k:"tip", t:"有刺青不可入場"}], guide:"「庭の湯」是都市型天然溫泉，含露天風呂與岩盤浴（部分需另付），氛圍沉靜適合大人放鬆。館內禁止未滿中學生入場、有刺青者謝絕。"},
+    {id:"d4u", t:"19:30", c:"eat", w:"mom_sis", title:"晚餐：綠水亭（庭の湯館內）", place:"庭の湯 綠水亭", cost:2500},
+    {id:"d4v", t:"21:00", c:"move", w:"mom_sis", title:"回 OMO5 大塚", place:"OMO5 東京大塚 by 星野集團"}
    ]},
-  /* ===== DAY 5 ===== */
   {id:"d5", date:"2026-08-11", md:"8/11", wd:"二・祝",
-   title:"新宿御苑+明治神宮 → 分開 → 浴衣花火",
-   wx:{area:"東京・新宿", lat:35.6896, lon:139.7006, hi:33, lo:26},
-   note:"<b>我 Day 5</b>：交通 ¥1,090 + 御苑 ¥500 + 接睫毛 ¥5,000～8,000 + 花火 ¥5,000 + 餐飲 ¥3,300 ≈ <b>¥15,000～18,000</b><br><b>媽+妹 Day 5</b>：交通 ¥900 + 御苑 ¥500 + 花火 ¥5,000 + 餐飲 ¥2,500 ≈ <b>¥9,000/人</b>",
+   title:"扭蛋＋叙々苑＋Sunshine City → 浴衣花火",
+   wx:{area:"東京・池袋", lat:35.7295, lon:139.7109, hi:33, lo:26},
+   note:"<b>我 Day 5</b>：交通 ¥1,000 + 叙々苑 ¥3,000 + 接睫毛 ¥5,000～8,000 + 花火 ¥5,000 ≈ <b>¥15,000～18,000</b><br><b>媽+妹 Day 5</b>：交通 ¥1,000 + 叙々苑 ¥3,000 + 花火 ¥5,000 + 扭蛋/購物另計 ≈ <b>¥10,000/人</b>",
    items:[
-    {id:"d5a", t:"9:30", c:"move", w:"all", title:"前往新宿", place:"新宿御苑", cost:200, d:"JR山手線 大塚→新宿（12分・¥200）。"},
-    {id:"d5b", t:"10:00", c:"see", w:"all", title:"新宿御苑散步", place:"新宿御苑", cost:500, d:"入園 ¥500/人。綠意盎然、涼爽，媽媽會喜歡。",
-      tags:[{k:"see",t:"入園 ¥500"}],
-      guide:"原為江戶大名屋敷與皇室庭園，今為國民公園。融合日式、英式、法式三種庭園風格，是新宿摩天樓旁的綠洲。"},
-    {id:"d5c", t:"11:30", c:"eat", w:"all", title:"午餐：思出橫丁／NEWoMan", place:"思い出横丁 新宿", cost:1500, d:"昭和氛圍小巷 或 NEWoMan 餐廳。"},
-    {id:"d5d", t:"13:00", c:"move", w:"all", title:"搭 JR 到原宿", place:"原宿站", cost:150, d:"JR 新宿→原宿（1站・¥150）。"},
-    {id:"d5e", t:"13:15", c:"see", w:"all", title:"明治神宮森林步道", place:"明治神宮", d:"免費。莊嚴森林涼爽，下午較舒適。",
-      tags:[{k:"see",t:"免費"}],
-      guide:"祭祀明治天皇與昭憲皇太后，約 10 萬棵人造森林環抱，是都心難得的靜謐神域。參道碎石路與大鳥居非常上鏡。"},
-    {id:"d5f", t:"14:00", c:"exp", w:"all", title:"三人分開行動", d:"傍晚於 OMO5 大塚會合換浴衣。",
-      tags:[{k:"tip",t:"傍晚 OMO5 會合"}]},
-    {id:"d5g", t:"14:00", c:"move", w:"me", title:"前往池袋（接睫毛）", place:"池袋站", cost:240, d:"副都心線 明治神宮前→池袋（15分・¥240）。"},
-    {id:"d5h", t:"14:30", c:"eat", w:"me", title:"池袋輕食／咖啡", place:"池袋站", cost:800},
-    {id:"d5i", t:"15:00", c:"exp", w:"me", title:"M.O.D 池袋店 接睫毛", place:"M.O.D 池袋店", cost:6500, d:"約 1.5～2 小時，費用約 ¥5,000～8,000。",
-      tags:[{k:"book",t:"M.O.D 必須提前預約！"}], book:{need:true, code:""},
-      guide:"日系接睫毛（まつエク）沙龍，需事前預約並告知想要的捲度／根數。建議當天素眼前往，做完當下避免碰水。"},
-    {id:"d5j", t:"17:00", c:"move", w:"me", title:"結束回 OMO5 大塚", place:"OMO5 東京大塚 by 星野集團", cost:150, d:"JR 池袋→大塚（1站 3分・¥150）。"},
-    {id:"d5k", t:"14:00", c:"move", w:"mom_sis", title:"原宿返回新宿", place:"新宿站", cost:150, d:"JR 原宿→新宿（1站・¥150）。"},
-    {id:"d5l", t:"14:15", c:"shop", w:"mom_sis", title:"新宿百貨購物", place:"伊勢丹 新宿本店", d:"伊勢丹新宿本店、LUMINE、NEWoMan、Bic Camera 新宿東口。找咖啡廳休息，穿浴衣前別太累。",
-      guide:"伊勢丹新宿本店是日本百貨天花板，B1F 食品館（デパ地下）甜點伴手禮夢幻。"},
-    {id:"d5m", t:"16:30", c:"move", w:"mom_sis", title:"回 OMO5 大塚", place:"OMO5 東京大塚 by 星野集團", cost:200, d:"JR 新宿→大塚（山手線 12分・¥200）。"},
-    {id:"d5n", t:"17:00", c:"exp", w:"all", title:"OMO5 集合換浴衣", place:"OMO5 東京大塚 by 星野集團", d:"17:00～17:30 換上浴衣，看花火超有夏日氣氛！",
-      tags:[{k:"tip",t:"浴衣可自帶或東京租借，提前準備"}]},
-    {id:"d5o", t:"17:30", c:"move", w:"all", title:"出發前往花火會場", place:"南砂町站", cost:350, d:"JR 大塚→秋葉原 → 總武線轉錦糸町 → 東西線轉南砂町（35分・¥350）。"},
-    {id:"d5p", t:"18:15", c:"move", w:"all", title:"南砂町站 → 會場", place:"荒川・砂町水邊公園", d:"徒步 15 分到會場，途中便利商店買飲料、輕食充飢。"},
-    {id:"d5q", t:"19:10", c:"see", w:"all", title:"江東花火大會", place:"荒川・砂町水邊公園", cost:5000,
-      d:"19:10～20:00 約 6,000 發！會場：荒川・砂町水邊公園（葛西橋與清砂大橋之間）。20:15 建議等 20 分再離場避人潮，21:00 回 OMO5。",
-      tags:[{k:"book",t:"指定席 ¥5,000/人（チケットぴあ）"},{k:"see",t:"約 6,000 發"}], book:{need:true, code:""},
-      guide:"江東花火大會於荒川河畔施放，約 6,000 發、節奏明快。指定席需提前透過チケットぴあ購票；自由區要早卡位。記得帶野餐墊與防蚊。"}
+    {id:"d5a", t:"9:45", c:"move", w:"all", title:"出發前往池袋", place:"池袋站", cost:150, d:"JR山手線 大塚→池袋（1 站 3 分・¥150）。"},
+    {id:"d5b", t:"10:00", c:"shop", w:"all", title:"ヨドバシ池袋 扭蛋區「ガチャガチャジャングル」", place:"ヨドバシカメラ マルチメディア池袋", d:"5F，池袋站東口直結（南池袋1-28-1）。2026 年 6 月新開幕、關東最大，約 3,000 台扭蛋機！同棟 9–12F LOFT、8F 餐廳街。", tags:[{k:"buy", t:"扭蛋 ガチャ"},{k:"tip", t:"先換好零錢"}], guide:"ヨドバシ池袋的「ガチャガチャジャングル」是關東最大扭蛋專區，機台數以千計，主題包羅萬象。人多時換錢機會排隊，建議先備妥百圓硬幣。"},
+    {id:"d5c", t:"10:50", c:"move", w:"all", title:"徒步到叙々苑", place:"叙々苑 池袋サンシャイン通り店", d:"徒步約 5 分。"},
+    {id:"d5d", t:"11:00", c:"eat", w:"all", title:"叙々苑 午間套餐", place:"叙々苑 池袋サンシャイン通り店", cost:3000, d:"午間套餐約 ¥2,500～4,000/人。建議提前訂位（祝日人多）。", tags:[{k:"eat", t:"叙々苑 燒肉"},{k:"book", t:"建議訂位"}], book:{need:true, code:""}},
+    {id:"d5e", t:"12:15", c:"move", w:"all", title:"前往サンシャインシティ", place:"サンシャインシティ", d:"從叙々苑徒步約 8 分。"},
+    {id:"d5f", t:"12:30", c:"shop", w:"all", title:"たまごっちのおみせ 池袋", place:"たまごっちのおみせ 池袋", d:"ワールドインポートマート 3F・バンダイナムコ Cross Store 東京內。10:00–21:00，有 Original Tamagotchi 拍照點。", tags:[{k:"buy", t:"たまごっち周邊"}]},
+    {id:"d5g", t:"13:00", c:"shop", w:"all", title:"ガシャポンのデパート 池袋総本店", place:"ガシャポンのデパート 池袋総本店", d:"同在サンシャインシティ內，扭蛋機超多。", tags:[{k:"buy", t:"扭蛋"}]},
+    {id:"d5h", t:"13:20", c:"shop", w:"all", title:"一番賞專賣店 + 三麗鷗商店", place:"サンシャインシティ", d:"サンシャインシティ內，一番賞、三麗鷗周邊。", tags:[{k:"buy", t:"一番賞／三麗鷗"}]},
+    {id:"d5i", t:"13:45", c:"exp", w:"all", title:"三人分開行動！", d:"我 → M.O.D 接睫毛；媽媽+妹妹 → 池袋悠閒購物。傍晚 OMO5 會合換浴衣。"},
+    {id:"d5j", t:"13:50", c:"move", w:"me", title:"前往 M.O.D 池袋店", place:"M.O.D 池袋店", d:"池袋站周邊，步行前往。"},
+    {id:"d5k", t:"14:00", c:"exp", w:"me", title:"M.O.D 池袋店 接睫毛（已預約）", place:"M.O.D 池袋店", cost:6500, d:"14:00～16:15（2 小時 15 分），費用約 ¥5,000～8,000。", tags:[{k:"book", t:"接睫毛 已預約"}], book:{need:true, code:""}, guide:"日系接睫毛（まつエク）沙龍，需事前預約並告知想要的捲度／根數。建議當天素眼前往，做完當下避免碰水。"},
+    {id:"d5l", t:"16:30", c:"move", w:"me", title:"回 OMO5 大塚", place:"OMO5 東京大塚 by 星野集團", cost:150, d:"JR 池袋→大塚（1 站 3 分・¥150）。"},
+    {id:"d5m", t:"14:00", c:"shop", w:"mom_sis", title:"サンシャインシティ 専門店街 ALPA", place:"ALPA サンシャインシティ", d:"服飾、雜貨、藥妝。"},
+    {id:"d5n", t:"14:45", c:"shop", w:"mom_sis", title:"ヨドバシ池袋 9–12F LOFT", place:"ヨドバシ池袋 LOFT", d:"雜貨、伴手禮。早上沒逛夠的話，5F 扭蛋區也可以再回去。", tags:[{k:"buy", t:"伴手禮"}]},
+    {id:"d5o", t:"15:30", c:"shop", w:"mom_sis", title:"西武池袋本店／東武百貨店 食品館", place:"西武池袋本店", d:"伴手禮、和菓子（デパ地下）。"},
+    {id:"d5p", t:"16:00", c:"eat", w:"mom_sis", title:"咖啡廳休息（保留體力看花火）", place:"池袋", d:"替代方案：自由學園明日館（池袋西口徒步 5 分，萊特設計古蹟＋咖啡廳，開放至 16:00）。"},
+    {id:"d5q", t:"16:30", c:"move", w:"mom_sis", title:"回 OMO5 大塚", place:"OMO5 東京大塚 by 星野集團"},
+    {id:"d5r", t:"17:00", c:"exp", w:"all", title:"OMO5 集合換浴衣", place:"OMO5 東京大塚 by 星野集團", d:"17:00～17:30 換上浴衣，看花火超有夏日氣氛！浴衣可自帶或東京租借，建議提前準備。", tags:[{k:"tip", t:"花火浴衣需自備"}]},
+    {id:"d5s", t:"17:30", c:"move", w:"all", title:"出發前往花火會場", place:"南砂町站", cost:350, d:"JR 大塚→秋葉原 → 總武線轉錦糸町 → 東西線轉南砂町（約 35 分・¥350）。"},
+    {id:"d5t", t:"18:15", c:"move", w:"all", title:"南砂町站 → 會場", place:"荒川・砂町水邊公園", d:"徒步 15 分到會場，途中便利商店買飲料、輕食充飢。"},
+    {id:"d5u", t:"18:30", c:"see", w:"all", title:"抵達會場、占位休息", place:"荒川・砂町水邊公園"},
+    {id:"d5v", t:"19:10", c:"see", w:"all", title:"江東花火大會（約 6,000 發！）", place:"荒川・砂町水邊公園", cost:5000, d:"19:10～20:00 約 6,000 發！會場：荒川・砂町水邊公園（葛西橋與清砂大橋之間）。20:15 建議等 20 分再離場避人潮，21:00 回 OMO5。", tags:[{k:"book", t:"指定席 ¥5,000/人（チケットぴあ）"},{k:"see", t:"約 6,000 發"}], book:{need:true, code:""}, guide:"江東花火大會於荒川河畔施放，約 6,000 發、節奏明快。指定席需提前透過チケットぴあ購票；自由區要早卡位。記得帶野餐墊與防蚊。"},
+    {id:"d5w", t:"21:00", c:"move", w:"all", title:"回 OMO5 大塚", place:"OMO5 東京大塚 by 星野集團"}
    ]},
-  /* ===== DAY 6 ===== */
   {id:"d6", date:"2026-08-12", md:"8/12", wd:"三",
-   title:"鎌倉・江之島 + 唐吉訶德大採買",
-   wx:{area:"鎌倉・江之島", lat:35.3092, lon:139.4870, hi:31, lo:25},
+   title:"鎌倉・江之島＋唐吉訶德大採買",
+   wx:{area:"鎌倉・江之島", lat:35.3092, lon:139.487, hi:31, lo:25},
    note:"<b>Day 6 預估</b>：交通 ¥2,850 + 門票 ¥1,200 + 餐飲 ¥3,500 + 採買另計 ≈ <b>¥7,500～8,000/人</b>（未含採買）",
    items:[
-    {id:"d6a", t:"7:30", c:"move", w:"all", title:"出發前往鎌倉", place:"鎌倉站", cost:1150, d:"JR山手線 大塚→東京站（20分・¥200）→ JR橫須賀線 東京→鎌倉（60分・¥950）。"},
-    {id:"d6b", t:"9:00", c:"see", w:"all", title:"鎌倉大佛（高德院）", place:"鎌倉大佛 高德院", cost:300, d:"門票 ¥300。",
-      tags:[{k:"see",t:"青銅大佛・1252 年"}],
-      guide:"高德院的阿彌陀如來青銅坐像，高約 11.3 公尺、重約 121 噸，建於 1252 年。原本有殿堂，毀於海嘯後成為露天大佛，可付費入佛像內部參觀。"},
-    {id:"d6c", t:"10:00", c:"see", w:"all", title:"長谷寺", place:"長谷寺 鎌倉", cost:400, d:"門票 ¥400，海景觀音。",
-      tags:[{k:"see",t:"海景・繡球花"}],
-      guide:"供奉日本最大級木造十一面觀音。見晴台可眺望由比濱海岸，梅雨季繡球花步道聞名，境內亦有可愛的良緣地藏。"},
-    {id:"d6d", t:"11:30", c:"eat", w:"all", title:"午餐：長谷「しらす問屋とびっちょ」", place:"しらす問屋 とびっちょ 江ノ島本店", cost:1500, d:"湘南名物魩仔魚（しらす）丼。",
-      tags:[{k:"eat",t:"生／釜揚 しらす丼"}],
-      guide:"湘南名物吻仔魚丼專門店，分生しらす（需當日新鮮捕獲）與釜揚（汆燙）兩種，淋上醬油與蛋黃超鮮。"},
+    {id:"d6a", t:"7:30", c:"move", w:"all", title:"出發前往鎌倉", place:"鎌倉站", cost:1150, d:"JR山手線 大塚→東京站（20 分・¥200）→ JR橫須賀線 東京→鎌倉（60 分・¥950）。"},
+    {id:"d6b", t:"9:00", c:"see", w:"all", title:"鎌倉大佛（高德院）", place:"鎌倉大佛 高德院", cost:300, d:"門票 ¥300。", tags:[{k:"see", t:"青銅大佛・1252 年"}], guide:"高德院的阿彌陀如來青銅坐像，高約 11.3 公尺、重約 121 噸，建於 1252 年。原本有殿堂，毀於海嘯後成為露天大佛，可付費入佛像內部參觀。"},
+    {id:"d6c", t:"10:00", c:"see", w:"all", title:"長谷寺", place:"長谷寺 鎌倉", cost:400, d:"門票 ¥400，海景觀音。", tags:[{k:"see", t:"海景・繡球花"}], guide:"供奉日本最大級木造十一面觀音。見晴台可眺望由比濱海岸，境內亦有可愛的良緣地藏。"},
+    {id:"d6d", t:"11:30", c:"eat", w:"all", title:"午餐：長谷「しらす問屋とびっちょ」", place:"しらす問屋 とびっちょ", cost:1500, d:"湘南名物魩仔魚（しらす）丼。", tags:[{k:"eat", t:"生／釜揚 しらす丼"}], guide:"湘南名物吻仔魚丼專門店，分生しらす（需當日新鮮捕獲）與釜揚（汆燙）兩種，淋上醬油與蛋黃超鮮。"},
     {id:"d6e", t:"12:30", c:"move", w:"all", title:"江之電沿海", place:"江ノ電 鎌倉駅", cost:800, d:"江之電一日券 ¥800，沿海單軌電車超美。"},
-    {id:"d6f", t:"12:30", c:"see", w:"all", title:"鎌倉高校前平交道", place:"鎌倉高校前駅", d:"《灌籃高手》片頭經典平交道，海與電車同框。",
-      guide:"江之電「鎌倉高校前」平交道是《SLAM DUNK 灌籃高手》片頭名場景，平交道後方就是湘南海。拍照請注意往來車輛與當地居民。"},
-    {id:"d6g", t:"13:00", c:"see", w:"all", title:"江之島", place:"江之島", cost:500, d:"海景、岩屋洞窟 ¥500；江島神社、海蠟燭展望燈塔。",
-      guide:"江之島是相模灣上的小島，江島神社供奉弁財天，島背面的岩屋洞窟由海蝕形成、富傳說色彩。可一路走到島尾看海。"},
+    {id:"d6f", t:"12:30", c:"see", w:"all", title:"鎌倉高校前平交道", place:"鎌倉高校前駅", d:"《灌籃高手》片頭經典平交道，海與電車同框。", guide:"江之電「鎌倉高校前」平交道是《SLAM DUNK 灌籃高手》片頭名場景，平交道後方就是湘南海。拍照請注意往來車輛與當地居民。"},
+    {id:"d6g", t:"13:00", c:"see", w:"all", title:"江之島", place:"江之島", cost:500, d:"海景、岩屋洞窟 ¥500；江島神社、海蠟燭展望燈塔。", guide:"江之島是相模灣上的小島，江島神社供奉弁財天，島背面的岩屋洞窟由海蝕形成、富傳說色彩。可一路走到島尾看海。"},
     {id:"d6h", t:"17:00", c:"see", w:"all", title:"江之島看夕陽", place:"江之島", d:"傍晚海景與夕陽。"},
     {id:"d6i", t:"18:00", c:"eat", w:"all", title:"晚餐：江之島海鮮／鎌倉小町通", place:"小町通り 鎌倉", cost:2000},
     {id:"d6j", t:"19:00", c:"move", w:"all", title:"回東京 → 池袋", place:"池袋站", d:"江之電→JR 回東京→山手線到池袋（大塚前 1 站下車）。"},
-    {id:"d6k", t:"20:15", c:"shop", w:"all", title:"MEGA 唐吉訶德 池袋駅前店 大採買", place:"MEGA ドン・キホーテ 池袋駅前店", d:"藥妝、零食、伴手禮、生活雜貨一次買齊。池袋東口徒步 1 分，多層樓超大間。",
-      tags:[{k:"buy",t:"藥妝／零食／伴手禮一次買齊"},{k:"tax",t:"滿 ¥5,000 可退稅（帶護照）"}],
-      guide:"唐吉訶德（ドンキ）是日本最強深夜激安殿堂，品項從藥妝零食到家電應有盡有。池袋駅前店規模大、可退稅，適合行程尾聲一次掃貨。"},
+    {id:"d6k", t:"20:15", c:"shop", w:"all", title:"MEGA 唐吉訶德 池袋駅前店 大採買", place:"MEGA ドン・キホーテ 池袋駅前店", d:"藥妝、零食、伴手禮、生活雜貨一次買齊。池袋東口徒步 1 分，多層樓超大間。滿 ¥5,000 可退稅（帶護照）。", tags:[{k:"buy", t:"一次掃貨"},{k:"tax", t:"滿 ¥5,000 退稅"}], guide:"唐吉訶德（ドンキ）是日本最強深夜激安殿堂，品項從藥妝零食到家電應有盡有。池袋駅前店規模大、可退稅，適合行程尾聲一次掃貨。"},
     {id:"d6l", t:"21:30", c:"stay", w:"all", title:"回 OMO5 大塚 + 打包", place:"OMO5 東京大塚 by 星野集團", d:"JR 池袋→大塚 1 站 3 分；21:45 整理行李、打包。"}
    ]},
-  /* ===== DAY 7 ===== */
   {id:"d7", date:"2026-08-13", md:"8/13", wd:"四",
    title:"回程：16:20 NRT → 19:00 TPE",
-   wx:{area:"成田機場", lat:35.7720, lon:140.3929, hi:32, lo:25},
+   wx:{area:"成田機場", lat:35.772, lon:140.3929, hi:32, lo:25},
    note:"<b>Day 7 預估</b>：交通 ¥2,670 + 餐飲 ¥1,500 ≈ <b>¥4,500/人</b>",
    items:[
     {id:"d7a", t:"9:00", c:"eat", w:"all", title:"飯店附近吃早餐", place:"大塚站"},
     {id:"d7b", t:"10:30", c:"stay", w:"all", title:"退房", place:"OMO5 東京大塚 by 星野集團", d:"OMO5 退房時間 11:00。"},
     {id:"d7c", t:"11:00", c:"shop", w:"all", title:"大塚散步／池袋最後採買", place:"池袋站", d:"最後採買、退稅。"},
-    {id:"d7d", t:"12:00", c:"move", w:"all", title:"前往成田機場", place:"成田國際機場", cost:2670, d:"JR山手線 大塚→日暮里（8分・¥150）→ Skyliner→成田（41分・¥2,520）。約 50 分、¥2,670。",
-      tags:[{k:"tip",t:"提前 3 小時到機場"}]},
+    {id:"d7d", t:"12:00", c:"move", w:"all", title:"前往成田機場", place:"成田國際機場", cost:2670, d:"JR山手線 大塚→日暮里（8 分・¥150）→ Skyliner→成田（41 分・¥2,520）。約 50 分、¥2,670。", tags:[{k:"tip", t:"提前 3 小時到機場"}]},
     {id:"d7e", t:"13:00", c:"move", w:"all", title:"抵達成田機場", place:"成田國際機場", d:"機場內最後購物、退稅。"},
     {id:"d7f", t:"16:20", c:"move", w:"all", title:"起飛 NRT → TPE", place:"成田國際機場", d:"16:20 起飛。"},
     {id:"d7g", t:"19:00", c:"move", w:"all", title:"抵達台北桃園", place:"台灣桃園國際機場", d:"19:00 抵達，回到家！"}
@@ -615,26 +576,28 @@ function defaultData(){ return {
  packing:[
   {id:"p1", txt:"護照、機票、住宿訂房確認", done:false},
   {id:"p2", txt:"陽傘、防曬、水壺、手持電風扇（8 月 35°C+）", done:false},
-  {id:"p3", txt:"浴衣（8/11 花火大會，可自帶或東京租借）", done:false},
+  {id:"p3", txt:"浴衣：8/11 花火需自備（8/9 寫真由 studio 提供）", done:false},
   {id:"p4", txt:"現金 ¥80,000（三人共帶，約 NT$16,000）", done:false},
   {id:"p5", txt:"手機 Suica（行動支付，免買實體卡）", done:false},
-  {id:"p6", txt:"換飯店：8/10 早上六本木退房→OMO5 大塚寄行李", done:false},
-  {id:"p7", txt:"退稅備護照（同店滿 ¥5,000）", done:false}
+  {id:"p6", txt:"換飯店：8/10 早上六本木退房 → OMO5 大塚寄行李", done:false},
+  {id:"p7", txt:"退稅備護照（同店滿 ¥5,000）", done:false},
+  {id:"p8", txt:"已預約/購票確認：生誕祭(8/7)、浴衣寫真×3(8/9)、The Page(8/9)、哈利波特指定時段(8/10)、NEO KASSEN(8/10)、編髮(8/10)、叙々苑(8/11)、接睫毛(8/11)、江東花火指定席(8/11)", done:false}
  ],
  shopping:[
-  {id:"s1", name:"二木の菓子 零食組合", cat:"零食", price:"", place:"阿美橫丁", photo:"", bought:false},
-  {id:"s2", name:"伴手禮零食大採買", cat:"伴手禮", price:"", place:"MEGA 唐吉訶德 池袋", photo:"", bought:false},
-  {id:"s3", name:"藥妝（面膜／藥品）", cat:"藥妝", price:"", place:"唐吉訶德／Bic Camera", photo:"", bought:false},
-  {id:"s4", name:"Pokémon 周邊", cat:"周邊", price:"", place:"Pokémon Center 池袋", photo:"", bought:false},
-  {id:"s5", name:"カキモリ 客製筆記本", cat:"文具", price:"", place:"藏前", photo:"", bought:false}
+  {id:"s1", name:"一番賞（喜歡的作品）", cat:"周邊", price:"", place:"一番賞專賣店 サンシャインシティ", photo:"", bought:false},
+  {id:"s2", name:"三麗鷗周邊", cat:"周邊", price:"", place:"サンシャインシティ", photo:"", bought:false},
+  {id:"s3", name:"たまごっち周邊", cat:"周邊", price:"", place:"たまごっちのおみせ 池袋", photo:"", bought:false},
+  {id:"s4", name:"扭蛋 ガチャ", cat:"雜貨", price:"", place:"ヨドバシ池袋／ガシャポンのデパート", photo:"", bought:false},
+  {id:"s5", name:"藥妝（面膜／藥品）", cat:"藥妝", price:"", place:"MEGA 唐吉訶德 池袋", photo:"", bought:false},
+  {id:"s6", name:"伴手禮零食大採買", cat:"伴手禮", price:"", place:"MEGA 唐吉訶德 池袋", photo:"", bought:false}
  ],
  shopFilter:"all",
  budget:{
   rate:0.21, cash:80000,
   targets:[
-   {who:"mom", label:"媽媽", min:40000, max:44000, note:""},
-   {who:"sis", label:"妹妹", min:45000, max:50000, note:"含和服"},
-   {who:"me",  label:"我",  min:54000, max:62000, note:"含接睫毛+和服"}
+   {who:"mom", label:"媽媽", min:53000, max:60000, note:""},
+   {who:"sis", label:"妹妹", min:53000, max:60000, note:"含浴衣寫真"},
+   {who:"me", label:"我", min:55000, max:70000, note:"含接睫毛・編髮・演出票・寫真"}
   ],
   expenses:[]
  }
@@ -739,8 +702,9 @@ function wxCardHTML(loading){
 }
 function renderWx(day){
   var el=$("wxCard"); if(!el) return;
+  el.setAttribute("data-day", day.id);
   fetchWeather(day, function(w){
-    var el2=$("wxCard"); if(!el2) return;
+    var el2=$("wxCard"); if(!el2 || el2.getAttribute("data-day")!==day.id) return;
     var ic = wmo(w.code)[0], desc = wmo(w.code)[1];
     var src = w.live ? '<span class="src live">即時預報</span>' : '<span class="src">8 月氣候參考</span>';
     var meta='';
@@ -796,6 +760,7 @@ function itemHTML(day, it){
   h += '<button class="more" data-act="item-menu" data-day="'+day.id+'" data-id="'+it.id+'" aria-label="更多">⋯</button>';
   h += '</div>';
   if(it.d) h += '<div class="card-detail">'+esc(it.d)+'</div>';
+  if(it.photo) h += '<div class="card-photo"><img src="'+attr(it.photo)+'" alt=""></div>';
   if(it.cost) h += '<div class="card-cost">預估 '+yen(it.cost)+' /人</div>';
   h += tagHTML(it.tags);
   if(it.place){
@@ -1103,7 +1068,7 @@ function whoOpts(){ return Object.keys(WHO).map(function(k){ return [k, WHO[k].l
 /* ---- 行程卡片 表單 ---- */
 function itemForm(dayId, itemId){
   var day=findDay(dayId);
-  var it = itemId ? findItem(day,itemId) : {t:"",c:"see",w:"all",title:"",place:"",d:"",cost:"",guide:"",tags:[],book:{need:false,code:""}};
+  var it = itemId ? findItem(day,itemId) : {t:"",c:"see",w:"all",title:"",place:"",d:"",cost:"",guide:"",photo:"",tags:[],book:{need:false,code:""}};
   var isNew = !itemId;
   var h="";
   h+= '<div class="frow">'+
@@ -1114,6 +1079,11 @@ function itemForm(dayId, itemId){
   h+= field("標題", inp("f_title", it.title, "例 中華そば 勝本"));
   h+= field("地點（導航用）", inp("f_place", it.place, "店名／站名，留空則不顯示導航"));
   h+= field("說明", ta("f_d", it.d, "細節、交通方式、價格…"));
+  var pv = it.photo?'<div class="pv"><img src="'+attr(it.photo)+'"></div>':'<div class="pv">📷</div>';
+  h+= '<div class="field"><label>照片（可從相簿選或拍照）</label><div class="photo-pick">'+pv+
+      '<div style="flex:1"><input id="f_photo_file" type="file" accept="image/*" style="font-size:13px">'+
+      '<input type="hidden" id="f_photo" value="'+attr(it.photo||"")+'">'+
+      (it.photo?'<button class="chip" data-act="clear-photo" style="margin-top:8px">移除照片</button>':'')+'</div></div></div>';
   h+= field("預估花費 ¥/人", inp("f_cost", it.cost, "純數字，例 1200", "number"));
   h+= field("導遊攻略（可留空）", ta("f_guide", it.guide, "景點故事、攻略小知識…"));
   // tags editor
@@ -1129,6 +1099,7 @@ function itemForm(dayId, itemId){
   if(!isNew) h+='<button class="btn btn-danger" data-act="del-item" data-day="'+dayId+'" data-id="'+itemId+'">刪除此卡片</button>';
   h+= '<button class="btn btn-ghost" data-act="close-sheet">取消</button>';
   openSheet(isNew?"新增行程":"編輯行程", h);
+  var fi=$("f_photo_file"); if(fi) fi.onchange=function(){ if(fi.files&&fi.files[0]) readPhoto(fi.files[0], function(d){ $("f_photo").value=d; var box=document.querySelector(".photo-pick .pv"); box.innerHTML='<img src="'+d+'">'; }); };
 }
 function tagRow(t){
   t=t||{k:"see",t:""};
@@ -1149,7 +1120,7 @@ function collectTags(){
 function submitItem(dayId, itemId){
   var day=findDay(dayId);
   var data={ t:val("f_t")||"—", c:val("f_c"), w:val("f_w"), title:val("f_title")||"未命名",
-    place:val("f_place"), d:val("f_d"), cost:val("f_cost"), guide:val("f_guide"), tags:collectTags(),
+    place:val("f_place"), d:val("f_d"), cost:val("f_cost"), guide:val("f_guide"), photo:val("f_photo"), tags:collectTags(),
     book:{ need:$("f_bookneed").checked, code:val("f_bookcode") } };
   if(itemId){ var it=findItem(day,itemId); Object.keys(data).forEach(function(k){ it[k]=data[k]; }); }
   else { data.id=uid(); day.items.push(data); }
@@ -1181,8 +1152,8 @@ function shopForm(id){
   h+= '<div class="frow">'+field("分類", sel("f_cat", SHOP_CATS.map(function(c){return [c,c];}), s.cat))+
        field("價格 ¥", inp("f_price", s.price, "可留空", "number"))+'</div>';
   h+= field("販售地點", inp("f_place", s.place, "例 唐吉訶德 池袋"));
-  h+= '<div class="field"><label>照片</label><div class="photo-pick">'+pv+
-      '<div style="flex:1"><input id="f_photo_file" type="file" accept="image/*" capture="environment" style="font-size:13px">'+
+  h+= '<div class="field"><label>照片（可從相簿選或拍照）</label><div class="photo-pick">'+pv+
+      '<div style="flex:1"><input id="f_photo_file" type="file" accept="image/*" style="font-size:13px">'+
       '<input type="hidden" id="f_photo" value="'+attr(s.photo)+'">'+
       (s.photo?'<button class="chip" data-act="clear-photo" style="margin-top:8px">移除照片</button>':'')+'</div></div></div>';
   h+= '<label style="display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:14px"><input type="checkbox" id="f_bought" '+(s.bought?"checked":"")+' style="transform:scale(1.3)"> 已購入</label>';
