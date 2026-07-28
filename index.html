@@ -512,7 +512,34 @@ function migrateV1(s){
   d.ui=s.ui||d.ui; d.shopFilter=s.shopFilter||"all"; d.activeTripId="tokyo";
   return d;
 }
-function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){ toast("儲存空間已滿，請刪除部分照片"); } scheduleCloudPush(); }
+function save(){
+  try{
+    localStorage.setItem(LS_KEY, JSON.stringify(state));
+  }catch(e){
+    /* 本機空間滿了 → 退而求其次：存一份「不含照片」的版本，
+       確保行程／購物／帳本等文字資料不會遺失（照片仍完整保存在雲端）。 */
+    try{
+      localStorage.setItem(LS_KEY, JSON.stringify(stripPhotos(clone(state))));
+      toast("本機空間不足：照片改存雲端，文字資料已保存");
+    }catch(e2){
+      try{ localStorage.removeItem("tokyoWx2"); }catch(e3){}
+      toast("本機儲存空間已滿，但資料仍會同步到雲端");
+    }
+  }
+  scheduleCloudPush();
+}
+/* 移除所有 base64 照片（只用於本機備援存檔，不影響雲端與畫面） */
+function stripPhotos(o){
+  if(o && typeof o==="object"){
+    for(var k in o){
+      var v=o[k];
+      if(typeof v==="string" && v.indexOf("data:image")===0) o[k]="";
+      else if(Array.isArray(v) && k==="imgs") o[k]=[];
+      else stripPhotos(v);
+    }
+  }
+  return o;
+}
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
 function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
 
@@ -1561,12 +1588,54 @@ function bindImgAdd(){
 function readPhoto(file, cb){
   var r=new FileReader();
   r.onload=function(){ var img=new Image(); img.onload=function(){
-    var max=900, sc=Math.min(1, max/Math.max(img.width,img.height));
-    var c=document.createElement("canvas"); c.width=Math.round(img.width*sc); c.height=Math.round(img.height*sc);
-    c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-    cb(c.toDataURL("image/jpeg",0.78));
+    cb(shrinkImage(img));
   }; img.src=r.result; };
   r.readAsDataURL(file);
+}
+
+/* 統一的縮圖壓縮：最長邊 800px、JPEG 0.72（照片仍清楚，容量約少 4 成） */
+function shrinkImage(img, max, q){
+  max=max||800; q=q||0.72;
+  var sc=Math.min(1, max/Math.max(img.width,img.height));
+  var c=document.createElement("canvas");
+  c.width=Math.round(img.width*sc); c.height=Math.round(img.height*sc);
+  var ctx=c.getContext("2d"); ctx.fillStyle="#fff"; ctx.fillRect(0,0,c.width,c.height);
+  ctx.drawImage(img,0,0,c.width,c.height);
+  return c.toDataURL("image/jpeg",q);
+}
+/* 一鍵重新壓縮既有照片（解決本機空間不足） */
+function recompressAll(){
+  var targets=[];
+  function walk(o){
+    if(o && typeof o==="object"){
+      for(var k in o){
+        var v=o[k];
+        if(typeof v==="string" && v.indexOf("data:image")===0) targets.push({o:o,k:k,src:v});
+        else if(Array.isArray(v) && k==="imgs"){
+          v.forEach(function(s,i){ if(typeof s==="string" && s.indexOf("data:image")===0) targets.push({o:v,k:i,src:s}); });
+        } else walk(v);
+      }
+    }
+  }
+  Object.keys(state.trips).forEach(function(t){ walk(state.trips[t]); });
+  if(!targets.length){ toast("沒有照片需要壓縮"); return; }
+  var before=targets.reduce(function(a,t){return a+t.src.length;},0);
+  var done=0;
+  toast("開始壓縮 "+targets.length+" 張照片…");
+  targets.forEach(function(t){
+    var im=new Image();
+    im.onload=function(){
+      try{ var out=shrinkImage(im,800,0.7); if(out.length<t.src.length) t.o[t.k]=out; }catch(e){}
+      if(++done===targets.length) finish();
+    };
+    im.onerror=function(){ if(++done===targets.length) finish(); };
+    im.src=t.src;
+  });
+  function finish(){
+    var after=targets.reduce(function(a,t){ var v=t.o[t.k]; return a+(typeof v==="string"?v.length:0); },0);
+    save(); closeSheet(); render();
+    toast("完成："+(before/1048576).toFixed(1)+"MB → "+(after/1048576).toFixed(1)+"MB");
+  }
 }
 
 /* ---- 圖片放大預覽（可縮放・平移）---- */
@@ -1737,6 +1806,13 @@ function settingsSheet(){
   h+= '<div class="frow" style="margin-top:14px">'+field("匯率 ¥1 = NT$", inp("f_rate", T().budget.rate, "0.21","number"))+
        field("攜帶現金 ¥", inp("f_cash", T().budget.cash, "80000","number"))+'</div>';
   h+= '<button class="btn btn-primary" data-act="submit-settings">儲存設定</button>';
+  var _used=0; try{ _used=(localStorage.getItem(LS_KEY)||"").length; }catch(e){}
+  var _pn=0,_pb=0; (function w(o){ if(o&&typeof o==="object"){ for(var k in o){ var v=o[k];
+      if(typeof v==="string"&&v.indexOf("data:image")===0){_pn++;_pb+=v.length;} else w(v); } } })(state.trips);
+  h+= '<div class="note-block" style="margin-top:14px">本機已用 <b>'+(_used/1048576).toFixed(2)+' MB</b>'+
+      '（瀏覽器上限約 5 MB）　照片 '+_pn+' 張、佔 '+(_pb/1048576).toFixed(2)+' MB。<br>'+
+      '空間快滿時可壓縮照片；就算本機存不下，資料也都在雲端，不會遺失。</div>';
+  h+= '<button class="btn btn-ghost" data-act="recompress">🗜 重新壓縮所有照片（省空間）</button>';
   h+= '<button class="btn btn-ghost" data-act="export">⬇️ 匯出備份（JSON）</button>';
   h+= '<label class="btn btn-ghost" style="cursor:pointer">⬆️ 匯入備份<input id="importFile" type="file" accept="application/json,.json" style="display:none"></label>';
   h+= '<button class="btn btn-danger" data-act="reset">♻️ 還原成預設行程（會清除編輯）</button>';
@@ -1891,6 +1967,7 @@ document.addEventListener("click", function(ev){
     /* settings */
     case "submit-settings": submitSettings(); break;
     case "export": exportJSON(); break;
+    case "recompress": recompressAll(); break;
     case "reset": resetAll(); break;
     case "trips": tripsSheet(); break;
     case "switch-trip": switchTrip(id); break;
